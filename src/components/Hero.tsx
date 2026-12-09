@@ -3,7 +3,7 @@ import { ArrowDown, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import DynamicGreeting from './DynamicGreeting';
 import { PROFILE, downloadCv } from '@/config/profile';
-import { useSectionNavigation } from '@/hooks/useSectionNavigation';
+import { getSectionHref, useSectionNavigation } from '@/hooks/useSectionNavigation';
 import HeroParticleBackground from '@/components/HeroParticleBackground';
 
 const Hero = () => {
@@ -58,8 +58,10 @@ const Hero = () => {
             <DynamicGreeting />, I'm {PROFILE.firstName}
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            Senior front-end developer building accessible, high-performance web experiences with
-            React, TypeScript, and Next.js.
+            Senior Front-End Developer &amp; Team Lead
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            I build accessible web experiences with React, TypeScript, and Next.js.
           </p>
         </motion.div>
 
@@ -70,10 +72,9 @@ const Hero = () => {
           <Button
             size="lg"
             className="gradient-primary"
-            onClick={() => navigateToSection('projects')}
-            aria-label="View selected work and case studies"
+            onClick={() => navigateToSection('contact')}
           >
-            View Case Studies
+            Work with me
           </Button>
 
           <Button
@@ -81,7 +82,6 @@ const Hero = () => {
             size="lg"
             className="glass hover:bg-primary/10 transition-smooth shadow-sm hover:shadow-md"
             onClick={downloadCv}
-            aria-label="Download my CV as PDF"
           >
             <Download className="w-4 h-4 mr-2" aria-hidden="true" />
             Download CV
@@ -91,10 +91,9 @@ const Hero = () => {
             variant="outline"
             size="lg"
             className="glass hover:bg-primary/10 transition-smooth shadow-sm hover:shadow-md"
-            onClick={() => navigateToSection('contact')}
-            aria-label="Navigate to contact section"
+            onClick={() => navigateToSection('projects')}
           >
-            Start a Conversation
+            View selected work
           </Button>
         </motion.div>
 
@@ -124,11 +123,15 @@ const Hero = () => {
           </motion.a>
 
           <motion.a
-            href={PROFILE.emailHref}
+            href={getSectionHref('contact')}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateToSection('contact');
+            }}
             className="interactive-icon-button glass h-12 w-12 hover:bg-primary/10"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            aria-label="Send me an email"
+            aria-label="Go to the enquiry section"
           >
             <Mail className="w-6 h-6" aria-hidden="true" />
           </motion.a>

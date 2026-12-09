@@ -12,8 +12,8 @@ interface SEOHeadProps {
 }
 
 const SEOHead = ({
-  title = 'Tonderai Matanga | Senior Front-End Developer',
-  description = 'Senior front-end developer with 8+ years of experience building accessible, high-performance web experiences with React, TypeScript, Next.js, WordPress, and Drupal. Case studies, live GitHub work, and contact details.',
+  title = 'Tonderai Matanga | Senior Front-End Developer & Team Lead',
+  description = 'Senior Front-End Developer & Team Lead with 8+ years of experience building accessible, high-performance web experiences with React, TypeScript, Next.js, WordPress, and Drupal. Case studies, live GitHub work, and contact details.',
   url = 'https://iamtonde.co.za',
   image = '/og-image.jpg',
   type = 'website',
@@ -31,7 +31,7 @@ const SEOHead = ({
     name: 'Tonderai Matanga',
     givenName: 'Tonderai',
     familyName: 'Matanga',
-    jobTitle: 'Senior Front-End Developer',
+    jobTitle: 'Senior Front-End Developer & Team Lead',
     description: description,
     url: url,
     image: {
@@ -139,7 +139,7 @@ const SEOHead = ({
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content="Tonderai Matanga - Senior Front-End Developer Portfolio"
+        content="Tonderai Matanga - Senior Front-End Developer & Team Lead Portfolio"
       />
       <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:site_name" content="Tonderai Matanga Portfolio" />
@@ -153,7 +153,7 @@ const SEOHead = ({
       <meta name="twitter:image" content={`${url}${image}`} />
       <meta
         name="twitter:image:alt"
-        content="Tonderai Matanga - Senior Front-End Developer Portfolio"
+        content="Tonderai Matanga - Senior Front-End Developer & Team Lead Portfolio"
       />
 
       {/* App and Performance Meta Tags */}

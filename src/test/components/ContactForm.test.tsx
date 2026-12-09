@@ -1,187 +1,85 @@
-import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { Variants } from 'framer-motion';
 import ContactForm from '@/components/ContactForm';
+import { PROFILE } from '@/config/profile';
 
-const { toastMock } = vi.hoisted(() => ({
-  toastMock: vi.fn(),
-}));
+const FIXTURE_NUMBER = '12025550123';
+const open = vi.fn();
+const fetch = vi.fn();
 
-const fetchMock = vi.fn();
-
-vi.mock('@/hooks/use-toast', () => ({
-  useToast: () => ({
-    toast: toastMock,
-  }),
-}));
-
-vi.mock('framer-motion', () => {
-  const motionOnlyProps = new Set([
-    'animate',
-    'exit',
-    'initial',
-    'transition',
-    'variants',
-    'viewport',
-    'whileHover',
-    'whileInView',
-    'whileTap',
-  ]);
-
-  interface MockMotionProps {
-    children?: ReactNode;
-    [key: string]: unknown;
-  }
-
-  const motion = new Proxy(
-    {},
-    {
-      get:
-        (_target, tag) =>
-        ({ children, ...props }: MockMotionProps) => {
-          const domProps = Object.fromEntries(
-            Object.entries(props).filter(([key]) => !motionOnlyProps.has(key))
-          );
-
-          return createElement(tag as string, domProps, children);
-        },
-    }
-  );
-
-  return { motion };
-});
-
-const jsonResponse = (ok: boolean, payload: unknown) => ({
-  ok,
-  json: async () => payload,
-});
-
-const fillAndSubmitForm = async () => {
-  fireEvent.change(screen.getByLabelText(/name/i), {
-    target: { value: 'Tonderai Matanga' },
-  });
-  fireEvent.change(screen.getByLabelText(/email/i), {
-    target: { value: 'tonde@example.com' },
-  });
-  fireEvent.change(screen.getByRole('textbox', { name: /^message$/i }), {
-    target: { value: 'I would like help building a product website.' },
-  });
-
-  fireEvent.click(screen.getByRole('button', { name: /send message/i }));
-};
-
-describe('ContactForm', () => {
-  const variants: Variants = {};
-
+describe('Quick enquiry', () => {
   beforeEach(() => {
-    fetchMock.mockReset();
-    toastMock.mockReset();
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', FIXTURE_NUMBER);
+    vi.stubGlobal('open', open);
+    vi.stubGlobal('fetch', fetch);
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    vi.clearAllMocks();
   });
 
-  it('submits successfully and resets the form', async () => {
-    fetchMock.mockResolvedValue(
-      jsonResponse(true, {
-        success: true,
-        message:
-          'Thank you for your message! It was received successfully, and I will review it soon.',
-        submissionId: 'submission-123',
-        emailDelivery: {
-          notification: 'sent',
-          confirmation: 'skipped',
-        },
-      })
-    );
+  it('reports both required fields and focuses the first invalid control', async () => {
+    render(<ContactForm variants={{}} />);
+    const name = screen.getByRole('textbox', { name: 'Your name' });
+    const topic = screen.getByRole('combobox', { name: 'What would you like to discuss?' });
 
-    render(<ContactForm variants={variants} />);
+    expect(name).toBeRequired();
+    expect(topic).toBeRequired();
+    fireEvent.change(name, { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue to WhatsApp' }));
 
-    await fillAndSubmitForm();
+    expect(await screen.findByText('Enter your name.')).toBeInTheDocument();
+    expect(screen.getByText('Choose what you would like to discuss.')).toBeInTheDocument();
+    expect(name).toHaveFocus();
+    expect(open).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
 
-    await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      const [url, init] = fetchMock.mock.calls[0] as [string, { method: string; body: string }];
-      expect(url).toBe('/api/contact');
-      expect(init.method).toBe('POST');
-      const body = JSON.parse(init.body) as Record<string, unknown>;
-      expect(body).toMatchObject({
-        name: 'Tonderai Matanga',
-        email: 'tonde@example.com',
-        message: 'I would like help building a product website.',
-        website: '', // honeypot stays empty for real users
+  it.each([
+    ['A job opportunity', 'I’d like to discuss a job opportunity with you.'],
+    ['A front-end development project', 'I’d like to talk about a front-end project.'],
+    [
+      'Technical consultancy or a code review',
+      'I’m looking for technical advice or a code review.',
+    ],
+    [
+      'Project management or team leadership',
+      'I’d like to discuss project management or team leadership.',
+    ],
+    ['Something else', 'I’d like to get in touch.'],
+  ])(
+    'opens an encoded draft for %s without submitting or confirming delivery',
+    async (label, message) => {
+      render(<ContactForm variants={{}} />);
+      fireEvent.change(screen.getByRole('textbox', { name: 'Your name' }), {
+        target: { value: "  Éli'ane  van Wyk " },
       });
-      expect(typeof body.startedAt).toBe('number'); // timing evidence included
-    });
+      const option = screen.getByRole<HTMLOptionElement>('option', { name: label });
+      fireEvent.change(screen.getByRole('combobox'), { target: { value: option.value } });
+      fireEvent.click(screen.getByRole('button', { name: 'Continue to WhatsApp' }));
 
-    await waitFor(() => {
-      expect(toastMock).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'Message sent successfully!',
-          description:
-            'Thank you for your message! It was received successfully, and I will review it soon.',
-        })
-      );
-    });
-
-    await waitFor(() => {
-      expect(screen.getByLabelText(/name/i)).toHaveValue('');
-      expect(screen.getByLabelText(/email/i)).toHaveValue('');
-      expect(screen.getByRole('textbox', { name: /^message$/i })).toHaveValue('');
-    });
-  });
-
-  it('shows the API validation error without falling back to a duplicate generic toast', async () => {
-    fetchMock.mockResolvedValue(
-      jsonResponse(false, {
-        error: 'VALIDATION_ERROR',
-        message: 'Please check your input and try again.',
-        details: ['Message must be between 10 and 1000 characters.'],
-      })
-    );
-
-    render(<ContactForm variants={variants} />);
-
-    await fillAndSubmitForm();
-
-    await waitFor(() => {
-      expect(toastMock).toHaveBeenCalledTimes(1);
-      expect(toastMock).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'Invalid input',
-          description: 'Message must be between 10 and 1000 characters.',
-          variant: 'destructive',
-        })
-      );
-    });
-  });
-
-  it('shows a generic error toast when the request throws', async () => {
-    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    try {
-      fetchMock.mockRejectedValue(new Error('Network request failed'));
-
-      render(<ContactForm variants={variants} />);
-
-      await fillAndSubmitForm();
-
-      await waitFor(() => {
-        expect(toastMock).toHaveBeenCalledTimes(1);
-        expect(toastMock).toHaveBeenCalledWith(
-          expect.objectContaining({
-            title: 'Failed to send message',
-            description: 'Please try again or contact me directly via email.',
-            variant: 'destructive',
-          })
-        );
-      });
-
-      expect(screen.getByRole('button', { name: /send message/i })).not.toBeDisabled();
-    } finally {
-      consoleErrorSpy.mockRestore();
+      await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+      const [href, target, features] = open.mock.calls[0];
+      const url = new URL(href);
+      expect(url.origin).toBe('https://wa.me');
+      expect(url.pathname).toBe(`/${FIXTURE_NUMBER}`);
+      expect(url.searchParams.get('text')).toBe(`Hi Tonderai, I’m Éli'ane. ${message}`);
+      expect(target).toBe('_blank');
+      expect(features).toBe('noopener,noreferrer');
+      expect(fetch).not.toHaveBeenCalled();
+      expect(screen.queryByText(/message sent/i)).not.toBeInTheDocument();
     }
+  );
+
+  it.each(['', '+27814321220'])('offers direct email for an unset or invalid number', (value) => {
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', value);
+    render(<ContactForm variants={{}} />);
+    expect(screen.getByRole('link', { name: PROFILE.email })).toHaveAttribute(
+      'href',
+      PROFILE.emailHref
+    );
+    expect(screen.queryByRole('button', { name: 'Continue to WhatsApp' })).not.toBeInTheDocument();
   });
 });

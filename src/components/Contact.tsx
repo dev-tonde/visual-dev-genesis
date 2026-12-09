@@ -34,7 +34,12 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-shell section-anchor px-4">
+    <section
+      id="contact"
+      tabIndex={-1}
+      aria-label="Work with me"
+      className="section-shell section-anchor px-4"
+    >
       <div className="container mx-auto">
         <motion.div
           ref={ref}
@@ -46,12 +51,12 @@ const Contact = () => {
           <motion.div variants={itemVariants} className="mb-16">
             <SectionHeading
               label="Contact"
-              title="Start a Conversation"
-              description="If you need a product-minded engineer for a web app, front-end rebuild, or working prototype, send the brief. I reply with scope, tradeoffs, and next steps."
+              title="Work with me"
+              description="Get in touch about a job opportunity, a front-end project, technical consultancy, or team leadership."
             />
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             <ContactForm variants={itemVariants} />
             <ContactInfo variants={itemVariants} />
           </div>

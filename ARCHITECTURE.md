@@ -1,10 +1,10 @@
 # Portfolio Architecture
 
-Last updated: 2026-07-23 (post-Supabase removal)
+Last updated: 2026-12-09
 
 ## Overview
 
-A Vercel-hosted, client-rendered React SPA with exactly one piece of server-side code: a Vercel serverless function that forwards contact-form submissions via Resend. There is no database, no authentication, no private administration surface, and no custom analytics. Contact submissions are **not stored** in any application datastore — they exist only as delivered email.
+A Vercel-hosted React SPA with WhatsApp and direct email enquiries. The existing serverless contact endpoint is independent of the frontend enquiry flow.
 
 ## Tech stack
 
@@ -14,8 +14,8 @@ A Vercel-hosted, client-rendered React SPA with exactly one piece of server-side
 - Tailwind CSS + shadcn/ui (Radix primitives)
 - framer-motion for entrance/reveal animation
 - react-router-dom v6 (routes: `/`, `/games`, `/privacy`, `*` NotFound)
-- react-hook-form + zod for the contact form
-- GitHub REST API (public, client-side) for the live repository feed
+- react-hook-form for the WhatsApp enquiry form
+- GitHub REST API (public, client-side) for the live showcase of approved public repositories
 
 ### Server
 
@@ -30,13 +30,13 @@ A Vercel-hosted, client-rendered React SPA with exactly one piece of server-side
 - CI (GitHub Actions): lint (zero-warning), Prettier check, app type-check, API type-check (`tsconfig.api.json`), Vitest, build; Lighthouse + accessibility job on `main`
 - Tests: Vitest + Testing Library, including a direct test suite for the contact function
 
-## Contact pipeline
+## Enquiry flow
 
-```
-ContactForm.tsx ──POST /api/contact──▶ api/contact.ts ──▶ Resend ──▶ inbox
-   (zod validation,                     (hardening, see below)
-    honeypot + timing evidence)
-```
+`ContactForm.tsx` uses the visitor’s first name and selected topic to build a WhatsApp draft URL in the browser. It opens the draft in WhatsApp for the visitor to edit and send. The build-time `VITE_WHATSAPP_NUMBER` is public and must be a confirmed professional WhatsApp number in international digits. The direct email link works without it.
+
+## Existing contact endpoint
+
+The frontend has no dependency on the existing `/api/contact` endpoint. The following settings and controls apply to direct callers of that endpoint.
 
 ### Server environment variables (never `VITE_`-prefixed, never in the browser bundle)
 
@@ -48,8 +48,6 @@ ContactForm.tsx ──POST /api/contact──▶ api/contact.ts ──▶ Resend
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | No                 | Enables cross-instance rate limiting (Upstash free tier suffices) |
 | `CONTACT_ALLOWED_ORIGINS`                             | No                 | Extra comma-separated allowed origins                             |
 
-Client-side variables remain limited to the optional `VITE_GITHUB_USERNAME` / `VITE_GITHUB_TOKEN` for the repo feed.
-
 ### Anti-abuse controls
 
 - **Rate limits per source** (source = SHA-256-hashed first `x-forwarded-for` hop; raw IPs are never stored or logged): **10 attempts / 60 min** and **3 accepted submissions / 15 min**. Enforced across serverless instances when Upstash is configured; otherwise best-effort per warm instance (documented limitation). Exceeding a limit returns **HTTP 429 with a `Retry-After` header**. Limiter outages fail **open** so legitimate mail is never dropped by infrastructure errors. IP identification is imperfect (shared offices, CGNAT, rotating IPv6) — an accepted trade-off for a portfolio-scale form.
@@ -59,12 +57,12 @@ Client-side variables remain limited to the optional `VITE_GITHUB_USERNAME` / `V
 
 ### Degraded behaviour
 
-| Condition                                  | Behaviour                                                                     |
-| ------------------------------------------ | ----------------------------------------------------------------------------- |
-| `RESEND_API_KEY` / `CONTACT_EMAIL` missing | Form fails with an "email me directly" message; the site itself is unaffected |
-| Resend down or timing out                  | Generic 502; client offers retry + direct email fallback                      |
-| Limiter (Upstash) down                     | Fail-open; per-instance limiter still applies                                 |
-| JavaScript disabled                        | The SPA does not render (known limitation, tracked in the overhaul plan)      |
+| Condition                                  | Behaviour                                                                |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| `RESEND_API_KEY` / `CONTACT_EMAIL` missing | Endpoint returns a configuration error                                   |
+| Resend down or timing out                  | Endpoint returns an error                                                |
+| Limiter (Upstash) down                     | Fail-open; per-instance limiter still applies                            |
+| JavaScript disabled                        | The SPA does not render (known limitation, tracked in the overhaul plan) |
 
 ## Rendering & performance model
 
@@ -72,7 +70,7 @@ Client-rendered SPA. Route-level code splitting (Games, Privacy, NotFound) and c
 
 ## Privacy posture
 
-No analytics of any kind, no tracking cookies, no consent banner needed. The only browser storage is the theme preference in `localStorage`. Contact submissions are delivered as email and not persisted by the application. See `/privacy` for the visitor-facing statement.
+No analytics of any kind, no tracking cookies, no consent banner needed. The only browser storage is the theme preference in `localStorage`. The website does not store enquiry fields. WhatsApp and email providers handle messages visitors choose to send. See `/privacy` for the visitor-facing statement.
 
 ## Historical note
 

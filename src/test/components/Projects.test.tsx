@@ -44,7 +44,7 @@ vi.mock('framer-motion', () => {
             Object.entries(props).filter(([key]) => !motionOnlyProps.has(key))
           );
 
-          return createElement(tag as string, { ...domProps, ref }, children);
+          return createElement(tag as string, { ...domProps, ref }, children as ReactNode);
         }),
     }
   );
@@ -68,6 +68,7 @@ const buildRepo = (overrides: Partial<GitHubRepo> = {}): GitHubRepo => ({
   updated_at: '2026-03-10T10:00:00.000Z',
   created_at: '2026-01-10T10:00:00.000Z',
   fork: false,
+  private: false,
   ...overrides,
 });
 

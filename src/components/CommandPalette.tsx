@@ -134,10 +134,10 @@ const CommandPaletteDialog = () => {
           },
           {
             id: 'contact',
-            label: 'Contact',
-            description: 'Jump to the contact section.',
+            label: 'Work with me',
+            description: 'Jump to the enquiry section.',
             icon: Mail,
-            searchText: 'contact hire email reach out',
+            searchText: 'contact hire email reach out whatsapp consultancy enquiry',
             action: () => navigateToSection('contact'),
           },
         ],
@@ -160,16 +160,6 @@ const CommandPaletteDialog = () => {
             icon: Linkedin,
             searchText: 'linkedin professional profile experience recommendations',
             action: () => openExternalUrl(PROFILE.linkedinUrl),
-          },
-          {
-            id: 'email',
-            label: 'Email Tonderai',
-            description: `Start a message to ${PROFILE.email}.`,
-            icon: Mail,
-            searchText: 'email mail hello contact message',
-            action: () => {
-              window.location.href = PROFILE.emailHref;
-            },
           },
         ],
       },

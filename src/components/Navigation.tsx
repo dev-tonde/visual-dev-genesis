@@ -105,7 +105,6 @@ const Navigation = () => {
     { name: 'Projects', id: 'projects', type: 'scroll' as const },
     { name: 'Certifications', id: 'certifications', type: 'scroll' as const },
     { name: 'Demos', id: 'games', type: 'link' as const },
-    { name: 'Contact', id: 'contact', type: 'scroll' as const },
   ];
 
   return (
@@ -175,12 +174,8 @@ const Navigation = () => {
                 <Download className="w-4 h-4 mr-2" />
                 CV
               </Button>
-              <Button
-                onClick={() => scrollToSection('contact')}
-                className="gradient-primary"
-                aria-label="Navigate to contact section"
-              >
-                Hire Me
+              <Button onClick={() => scrollToSection('contact')} className="gradient-primary">
+                Work with me
               </Button>
             </div>
 
@@ -257,9 +252,8 @@ const Navigation = () => {
                 <Button
                   onClick={() => scrollToSection('contact')}
                   className="w-full gradient-primary mt-2 focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                  aria-label="Navigate to contact section"
                 >
-                  Hire Me
+                  Work with me
                 </Button>
               </div>
             </motion.div>

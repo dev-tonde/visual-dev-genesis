@@ -20,6 +20,10 @@ export const scrollSectionIntoView = (sectionId: string) => {
     block: 'start',
   });
 
+  if (sectionId === 'contact') {
+    window.requestAnimationFrame(() => section.focus({ preventScroll: true }));
+  }
+
   return true;
 };
 

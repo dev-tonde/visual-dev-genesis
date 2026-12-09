@@ -127,7 +127,7 @@ const Footer = () => {
                 onClick={(e) => handleSectionClick(e, 'contact')}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Contact
+                Work with me
               </a>
             </li>
             <li>
@@ -141,8 +141,7 @@ const Footer = () => {
             <li>
               <a
                 href={PROFILE.cvHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={PROFILE.cvFileName}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Download CV

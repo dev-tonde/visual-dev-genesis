@@ -72,10 +72,8 @@ const Journey = () => {
                 </p>
                 <p>
                   My journey in tech started with a curiosity about how things work on the web. That
-                  curiosity evolved into a career where I get to solve complex problems, mentor
-                  junior developers, and stay at the forefront of web technologies. I believe in
-                  writing clean, maintainable code and creating interfaces that are both
-                  aesthetically pleasing and highly functional.
+                  curiosity led me to front-end development. I focus on writing maintainable code
+                  and building interfaces that are easy to use.
                 </p>
                 <p>
                   When I'm not coding, I'm constantly learning new technologies, contributing to
