@@ -1,17 +1,10 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Code, Palette, Zap, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import SkillsVisualization from '@/components/SkillsVisualization';
 import SectionHeading from '@/components/SectionHeading';
 
 const Skills = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-    rootMargin: '0px 0px -80px 0px',
-  });
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -61,10 +54,9 @@ const Skills = () => {
     <section id="about" className="section-shell section-anchor px-4">
       <div className="container mx-auto">
         <motion.div
-          ref={ref}
           variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
+          initial={false}
+          animate="visible"
           className="max-w-4xl mx-auto"
         >
           <motion.div variants={itemVariants} className="mb-16">

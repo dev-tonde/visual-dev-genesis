@@ -7,15 +7,13 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
 import heroBg from '@/assets/programmer-hero-bg.jpg';
-import LoadingSpinner from '@/components/LoadingSpinner';
 import BackToTop from '@/components/BackToTop';
-import SkillsSkeleton from '@/components/SkillsSkeleton';
-import JourneySkeleton from '@/components/JourneySkeleton';
 import CertificationsSkeleton from '@/components/CertificationsSkeleton';
+import SectionHeading from '@/components/SectionHeading';
+import { SECTION_LABELS } from '@/config/navigation';
 import { useSectionHashScroll } from '@/hooks/useSectionNavigation';
 
-// Lazy load heavy components for better performance
-import { ProjectsLazy } from '@/components/Projects.lazy';
+import Projects from '@/components/Projects';
 import { CertificationsLazy } from '@/components/Certifications.lazy';
 
 const Index = () => {
@@ -43,20 +41,28 @@ const Index = () => {
       </div>
       <div className="min-h-screen bg-transparent text-foreground custom-scrollbar relative z-10">
         <Navigation />
-        <main role="main" aria-label="Main content" id="main-content">
+        <main
+          role="main"
+          aria-label="Main content"
+          id="main-content"
+          tabIndex={-1}
+          className="section-anchor"
+        >
           <Hero />
-          <Suspense fallback={<SkillsSkeleton />}>
-            <Skills />
-          </Suspense>
-          <Suspense fallback={<JourneySkeleton />}>
-            <Journey />
-          </Suspense>
-          <Suspense fallback={<LoadingSpinner />}>
-            <ProjectsLazy />
-          </Suspense>
-          <Suspense fallback={<CertificationsSkeleton />}>
-            <CertificationsLazy />
-          </Suspense>
+          <Skills />
+          <Journey />
+          <Projects />
+          <section id="certifications" className="section-shell section-anchor px-4">
+            <SectionHeading
+              className="mb-12"
+              label="Credentials"
+              title={SECTION_LABELS.certifications}
+              description="Professional certificates and formal education behind the work."
+            />
+            <Suspense fallback={<CertificationsSkeleton />}>
+              <CertificationsLazy />
+            </Suspense>
+          </section>
           <Contact />
         </main>
 

@@ -3,9 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 const HOME_PATHNAME = '/';
 
-const getScrollBehavior = (): ScrollBehavior =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-
 export const getSectionHref = (sectionId: string) => `/#${encodeURIComponent(sectionId)}`;
 
 export const scrollSectionIntoView = (sectionId: string) => {
@@ -16,15 +13,42 @@ export const scrollSectionIntoView = (sectionId: string) => {
   }
 
   section.scrollIntoView({
-    behavior: getScrollBehavior(),
+    behavior: 'instant',
     block: 'start',
   });
 
-  if (sectionId === 'contact' || sectionId === 'experience') {
-    window.requestAnimationFrame(() => section.focus({ preventScroll: true }));
+  const heading = section.matches('h1, h2, h3') ? section : section.querySelector('h1, h2, h3');
+  if (heading instanceof HTMLElement) {
+    focusHeading(heading);
   }
 
   return true;
+};
+
+const focusHeading = (heading: HTMLElement) => {
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+};
+
+const scrollToHash = (hash: string) => {
+  try {
+    scrollSectionIntoView(decodeURIComponent(hash.slice(1)));
+  } catch {
+    // Ignore malformed hashes.
+  }
+};
+
+export const focusPageDestination = () => {
+  if (window.location.pathname === HOME_PATHNAME && window.location.hash) {
+    scrollToHash(window.location.hash);
+    return;
+  }
+
+  const heading = document.querySelector('h1');
+  if (heading) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    focusHeading(heading);
+  }
 };
 
 export const useSectionNavigation = () => {
@@ -59,6 +83,6 @@ export const useSectionHashScroll = () => {
     }
 
     // Run after the home route commits so the section element exists before scrolling.
-    scrollSectionIntoView(decodeURIComponent(location.hash.slice(1)));
-  }, [location.hash, location.pathname]);
+    scrollToHash(location.hash);
+  }, [location.hash, location.key, location.pathname]);
 };

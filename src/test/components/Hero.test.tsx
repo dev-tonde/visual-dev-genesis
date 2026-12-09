@@ -70,8 +70,8 @@ describe('Hero Component', () => {
     const hero = screen.getByRole('region', { name: 'Tonderai Matanga' });
     expect(within(hero).getByRole('heading', { level: 1 })).toHaveTextContent('Tonderai Matanga');
     expect(within(hero).getByText('Senior Front-End Developer & Team Lead')).toBeInTheDocument();
-    expect(within(hero).getByRole('button', { name: 'View selected work' })).toBeInTheDocument();
-    expect(within(hero).getAllByRole('button')).toHaveLength(1);
-    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
+    expect(within(hero).getByRole('link', { name: 'View selected work' })).toBeInTheDocument();
+    expect(within(hero).getAllByRole('link')).toHaveLength(1);
+    expect(within(hero).queryByRole('button')).not.toBeInTheDocument();
   });
 });

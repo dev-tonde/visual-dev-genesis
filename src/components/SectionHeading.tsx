@@ -11,7 +11,7 @@ const SectionHeading = ({ label, title, description, className }: SectionHeading
   return (
     <div className={cn('mx-auto max-w-3xl text-center', className)}>
       {label && (
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-primary/80">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-primary">
           {label}
         </p>
       )}

@@ -25,9 +25,9 @@ const Privacy = () => {
 
       <div className="min-h-screen bg-background text-foreground">
         {/* Header */}
-        <header className="border-b border-primary/20 bg-background/95 backdrop-blur-sm sticky top-0 z-40">
+        <header className="border-b border-primary/20 bg-background">
           <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               <Button variant="ghost" size="sm" asChild>
                 <Link to="/" className="flex items-center gap-2">
                   <ArrowLeft className="h-4 w-4" />
@@ -48,7 +48,7 @@ const Privacy = () => {
             {/* Introduction */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Eye className="h-5 w-5 text-primary" />
                   Your Privacy Matters
                 </CardTitle>
@@ -75,7 +75,7 @@ const Privacy = () => {
             {/* Information We Collect */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Database className="h-5 w-5 text-primary" />
                   Information We Collect
                 </CardTitle>
@@ -114,7 +114,7 @@ const Privacy = () => {
             {/* How We Use Information */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Globe className="h-5 w-5 text-primary" />
                   How We Use Your Information
                 </CardTitle>
@@ -143,7 +143,7 @@ const Privacy = () => {
             {/* Third-Party Services */}
             <Card>
               <CardHeader>
-                <CardTitle>Third-Party Services</CardTitle>
+                <CardTitle as="h2">Third-Party Services</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -168,7 +168,7 @@ const Privacy = () => {
             {/* Your Rights */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Shield className="h-5 w-5 text-primary" />
                   Your Rights and Choices
                 </CardTitle>
@@ -196,7 +196,7 @@ const Privacy = () => {
             {/* Contact Information */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />
                   Contact Us About Privacy
                 </CardTitle>

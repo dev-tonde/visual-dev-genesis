@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,6 +16,8 @@ const TicTacToeGame = ({ onBack }: TicTacToeGameProps) => {
   const [isPlayerTurn, setIsPlayerTurn] = useState(true);
   const [winner, setWinner] = useState<Player | 'draw' | null>(null);
   const [winningLine, setWinningLine] = useState<number[]>([]);
+  const turnTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(turnTimer.current), []);
 
   const winningCombinations = [
     [0, 1, 2],
@@ -114,7 +116,7 @@ const TicTacToeGame = ({ onBack }: TicTacToeGameProps) => {
 
     setIsPlayerTurn(false);
 
-    setTimeout(() => {
+    turnTimer.current = window.setTimeout(() => {
       const aiMove = getAIMove(newBoard);
       if (aiMove !== -1) {
         newBoard[aiMove] = 'O';
@@ -131,6 +133,7 @@ const TicTacToeGame = ({ onBack }: TicTacToeGameProps) => {
   };
 
   const resetGame = () => {
+    window.clearTimeout(turnTimer.current);
     setBoard(Array(9).fill(null));
     setIsPlayerTurn(true);
     setWinner(null);
@@ -138,20 +141,20 @@ const TicTacToeGame = ({ onBack }: TicTacToeGameProps) => {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-4">
+    <div className="pb-16 pt-8 px-4">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Button onClick={onBack} variant="outline" size="lg">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Demos
             </Button>
             <div className="text-center">
-              <div className="text-sm text-muted-foreground">
+              <div role="status" className="text-sm text-muted-foreground">
                 {winner
                   ? winner === 'draw'
                     ? "It's a Draw!"
@@ -192,11 +195,12 @@ const TicTacToeGame = ({ onBack }: TicTacToeGameProps) => {
                       ${
                         winningLine.includes(index)
                           ? 'bg-primary/20 border-2 border-primary'
-                          : 'bg-muted/50 hover:bg-muted border-2 border-border'
+                          : 'bg-muted/50 hover:bg-muted border-2 border-input'
                       }
                       ${!cell && !winner && isPlayerTurn ? 'cursor-pointer' : 'cursor-not-allowed'}
                     `}
-                    disabled={!!cell || !!winner || !isPlayerTurn}
+                    aria-label={`Row ${Math.floor(index / 3) + 1}, column ${(index % 3) + 1}: ${cell ?? 'empty'}`}
+                    aria-disabled={!!cell || !!winner || !isPlayerTurn}
                   >
                     <span className={cell === 'X' ? 'text-primary' : 'text-destructive'}>
                       {cell}

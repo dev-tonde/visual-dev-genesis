@@ -2,17 +2,11 @@ import { motion } from 'framer-motion';
 import { Code2, Palette, Database, Shield } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
+import { SECTION_LABELS } from '@/config/navigation';
 import { PROFILE } from '@/config/profile';
-import { getSectionHref, useSectionNavigation } from '@/hooks/useSectionNavigation';
+import { getSectionHref } from '@/hooks/useSectionNavigation';
 
 const Footer = () => {
-  const navigateToSection = useSectionNavigation();
-
-  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    e.preventDefault();
-    navigateToSection(sectionId);
-  };
-
   const technologies = [
     {
       category: 'Frontend',
@@ -87,31 +81,28 @@ const Footer = () => {
         <nav aria-label="Footer navigation" className="mb-8">
           <ul className="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm">
             <li>
-              <a
-                href={getSectionHref('about')}
-                onClick={(e) => handleSectionClick(e, 'about')}
+              <Link
+                to={getSectionHref('about')}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                About
-              </a>
+                {SECTION_LABELS.about}
+              </Link>
             </li>
             <li>
-              <a
-                href={getSectionHref('projects')}
-                onClick={(e) => handleSectionClick(e, 'projects')}
+              <Link
+                to={getSectionHref('projects')}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Projects
-              </a>
+                {SECTION_LABELS.projects}
+              </Link>
             </li>
             <li>
-              <a
-                href={getSectionHref('certifications')}
-                onClick={(e) => handleSectionClick(e, 'certifications')}
+              <Link
+                to={getSectionHref('certifications')}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Certifications
-              </a>
+                {SECTION_LABELS.certifications}
+              </Link>
             </li>
             <li>
               <Link
@@ -122,20 +113,19 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <a
-                href={getSectionHref('contact')}
-                onClick={(e) => handleSectionClick(e, 'contact')}
+              <Link
+                to={getSectionHref('contact')}
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Work with me
-              </a>
+              </Link>
             </li>
             <li>
               <Link
                 to="/privacy"
                 className="rounded-sm px-1 py-1 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                Privacy
+                Privacy Policy
               </Link>
             </li>
             <li>

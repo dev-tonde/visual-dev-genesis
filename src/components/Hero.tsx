@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { PROFILE } from '@/config/profile';
-import { useSectionNavigation } from '@/hooks/useSectionNavigation';
+import { Link } from 'react-router-dom';
+import { getSectionHref } from '@/hooks/useSectionNavigation';
 import HeroParticleBackground from '@/components/HeroParticleBackground';
 
 const Hero = () => {
-  const navigateToSection = useSectionNavigation();
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -42,13 +41,13 @@ const Hero = () => {
       <motion.div
         className="relative z-30 container mx-auto px-4 text-center"
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
       >
         <motion.div className="mb-8" variants={itemVariants}>
           <h1
             id="hero-title"
-            className="text-5xl sm:text-6xl md:text-8xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-4"
+            className="text-5xl sm:text-6xl md:text-8xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-4"
           >
             {PROFILE.fullName}
           </h1>
@@ -61,12 +60,8 @@ const Hero = () => {
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <Button
-            size="lg"
-            className="gradient-primary"
-            onClick={() => navigateToSection('projects')}
-          >
-            View selected work
+          <Button size="lg" className="gradient-primary" asChild>
+            <Link to={getSectionHref('projects')}>View selected work</Link>
           </Button>
         </motion.div>
       </motion.div>

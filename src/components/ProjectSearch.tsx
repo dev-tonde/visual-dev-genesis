@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
 import { sanitizeSearchInput } from '@/lib/sanitize';
 
@@ -23,11 +22,12 @@ const ProjectSearch = ({
   availableTags,
   resultsCount,
 }: ProjectSearchProps) => {
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
 
   const handleClearSearch = () => {
     onSearchChange('');
     selectedTags.forEach((tag) => onTagToggle(tag));
+    searchInput.current?.focus();
   };
 
   const hasActiveFilters = searchTerm || selectedTags.length > 0;
@@ -40,24 +40,26 @@ const ProjectSearch = ({
     >
       {/* Search Input */}
       <div className="relative max-w-md mx-auto">
-        <div
-          className={`relative transition-all duration-300 ${isSearchFocused ? 'scale-105' : ''}`}
-        >
+        <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
           <Input
-            type="text"
+            ref={searchInput}
+            type="search"
+            aria-label="Search projects"
             placeholder="Search projects..."
             value={searchTerm}
             onChange={(e) => onSearchChange(sanitizeSearchInput(e.target.value))}
-            onFocus={() => setIsSearchFocused(true)}
-            onBlur={() => setIsSearchFocused(false)}
-            className="pl-10 pr-10 glass-vibrant border-0 focus:ring-2 focus:ring-primary/50 transition-all duration-300"
+            className="pl-10 pr-10"
           />
           {searchTerm && (
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => onSearchChange('')}
+              aria-label="Clear search"
+              onClick={() => {
+                onSearchChange('');
+                searchInput.current?.focus();
+              }}
               className="absolute right-1 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0"
             >
               <X className="w-3 h-3" />
@@ -81,17 +83,15 @@ const ProjectSearch = ({
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Badge
+                  <Button
+                    type="button"
+                    size="sm"
                     variant={isSelected ? 'default' : 'outline'}
-                    className={`cursor-pointer transition-all duration-300 hover-lift ${
-                      isSelected
-                        ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
-                        : 'hover:bg-primary/10'
-                    }`}
+                    aria-pressed={isSelected}
                     onClick={() => onTagToggle(tag)}
                   >
                     {tag}
-                  </Badge>
+                  </Button>
                 </motion.div>
               );
             })}
@@ -141,14 +141,19 @@ const ProjectSearch = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
               >
-                <Badge
-                  variant="destructive"
-                  className="cursor-pointer hover-lift"
-                  onClick={() => onTagToggle(tag)}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  aria-label={`Remove ${tag} filter`}
+                  onClick={() => {
+                    onTagToggle(tag);
+                    searchInput.current?.focus();
+                  }}
                 >
                   {tag}
-                  <X className="w-3 h-3 ml-1" />
-                </Badge>
+                  <X aria-hidden="true" />
+                </Button>
               </motion.div>
             ))}
           </motion.div>

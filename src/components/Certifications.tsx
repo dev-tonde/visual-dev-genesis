@@ -1,18 +1,17 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Award, Calendar, ExternalLink, BookOpen } from 'lucide-react';
-import SectionHeading from '@/components/SectionHeading';
 
 interface Certification {
   id: string;
@@ -26,12 +25,6 @@ interface Certification {
 }
 
 const Certifications = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-    rootMargin: '0px 0px -80px 0px',
-  });
-
   const certifications = {
     certificates: [
       {
@@ -77,30 +70,8 @@ const Certifications = () => {
     ],
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.2,
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-      },
-    },
-  };
-
   const CertificationCard = ({ cert }: { cert: Certification }) => (
-    <motion.div variants={itemVariants} whileHover={{ y: -4 }} className="group">
+    <motion.div initial={false} whileHover={{ y: -4 }} className="group">
       <Card className="glass-vibrant border-0 flex h-full flex-col transition-shadow duration-300 hover:shadow-md hover-glow">
         <CardHeader className="pb-3">
           <div className="flex items-start justify-between mb-2">
@@ -145,7 +116,7 @@ const Certifications = () => {
                   size="sm"
                   variant="outline"
                   className="w-full sm:flex-1"
-                  aria-label={`View details for ${cert.title}`}
+                  aria-label={`Details for ${cert.title}`}
                 >
                   <BookOpen className="w-4 h-4 mr-2" aria-hidden="true" />
                   Details
@@ -157,16 +128,14 @@ const Certifications = () => {
                     <Award className="w-5 h-5 text-primary" aria-hidden="true" />
                     {cert.title}
                   </DialogTitle>
+                  <DialogDescription>{cert.description}</DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-6">
-                  <div>
-                    {cert.issuer && <p className="font-medium mb-2">{cert.issuer}</p>}
-                    <p className="text-muted-foreground">{cert.description}</p>
-                  </div>
+                  <div>{cert.issuer && <p className="font-medium mb-2">{cert.issuer}</p>}</div>
 
                   <div>
-                    <h4 className="font-semibold mb-3">Skills Covered</h4>
+                    <h3 className="font-semibold mb-3">Skills Covered</h3>
                     <div className="flex flex-wrap gap-2">
                       {cert.skills.map((skill) => (
                         <Badge key={skill} variant="secondary">
@@ -178,7 +147,7 @@ const Certifications = () => {
 
                   {cert.modules && cert.modules.length > 0 && (
                     <div>
-                      <h4 className="font-semibold mb-3">Course Modules</h4>
+                      <h3 className="font-semibold mb-3">Course Modules</h3>
                       <ul className="space-y-2">
                         {cert.modules.map((module, index) => (
                           <li key={index} className="flex items-center text-sm">
@@ -195,7 +164,7 @@ const Certifications = () => {
                       <Button
                         asChild
                         className="w-full gradient-primary"
-                        aria-label={`Verify ${cert.title} certification`}
+                        aria-label={`Verify Certification for ${cert.title}`}
                       >
                         <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
@@ -228,60 +197,40 @@ const Certifications = () => {
   );
 
   return (
-    <section id="certifications" className="section-shell section-anchor px-4">
-      <div className="container mx-auto">
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="max-w-6xl mx-auto"
-        >
-          <motion.div variants={itemVariants} className="mb-16">
-            <SectionHeading
-              label="Credentials"
-              title="Certifications & Education"
-              description="Professional certificates and formal education behind the work."
-            />
-          </motion.div>
+    <div className="mx-auto max-w-6xl">
+      <Tabs defaultValue="certificates" className="w-full">
+        <TabsList className="mb-8 grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0">
+          <TabsTrigger
+            value="certificates"
+            className="h-full whitespace-normal rounded-xl border border-input bg-background px-2 py-3 data-[state=active]:border-primary data-[state=active]:ring-1 data-[state=active]:ring-primary data-[state=active]:bg-background data-[state=active]:shadow-sm"
+          >
+            Professional Certificates
+          </TabsTrigger>
+          <TabsTrigger
+            value="education"
+            className="h-full whitespace-normal rounded-xl border border-input bg-background px-2 py-3 data-[state=active]:border-primary data-[state=active]:ring-1 data-[state=active]:ring-primary data-[state=active]:bg-background data-[state=active]:shadow-sm"
+          >
+            Education & Coursework
+          </TabsTrigger>
+        </TabsList>
 
-          <Tabs defaultValue="certificates" className="w-full">
-            <TabsList className="mb-8 grid h-auto w-full grid-cols-1 gap-2 bg-transparent p-0 sm:grid-cols-2">
-              <TabsTrigger
-                value="certificates"
-                aria-label="Professional certificates"
-                className="rounded-xl border border-border/60 bg-background/50 px-4 py-3 data-[state=active]:border-primary/60 data-[state=active]:bg-background data-[state=active]:shadow-sm"
-              >
-                Professional Certificates
-              </TabsTrigger>
-              <TabsTrigger
-                value="education"
-                aria-label="Education and coursework"
-                className="rounded-xl border border-border/60 bg-background/50 px-4 py-3 data-[state=active]:border-primary/60 data-[state=active]:bg-background data-[state=active]:shadow-sm"
-              >
-                Education & Coursework
-              </TabsTrigger>
-            </TabsList>
+        <TabsContent value="certificates" className="space-y-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {certifications.certificates.map((cert) => (
+              <CertificationCard key={cert.id} cert={cert} />
+            ))}
+          </div>
+        </TabsContent>
 
-            <TabsContent value="certificates" className="space-y-6">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {certifications.certificates.map((cert) => (
-                  <CertificationCard key={cert.id} cert={cert} />
-                ))}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="education" className="space-y-6">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {certifications.education.map((cert) => (
-                  <CertificationCard key={cert.id} cert={cert} />
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
-        </motion.div>
-      </div>
-    </section>
+        <TabsContent value="education" className="space-y-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {certifications.education.map((cert) => (
+              <CertificationCard key={cert.id} cert={cert} />
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
   );
 };
 

@@ -55,9 +55,10 @@ describe('Games page', () => {
   it('positions the games as engineering demos with technical context and source links', () => {
     render(<Games />);
 
-    expect(
-      screen.getByRole('heading', { name: /interactive engineering demos/i })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Demos' })).toBeInTheDocument();
+    for (const demo of ['Tetris', 'Snake', 'Pong', 'Tic-Tac-Toe', 'Memory Match']) {
+      expect(screen.getByRole('button', { name: `Open Demo: ${demo}` })).toBeInTheDocument();
+    }
     expect(
       screen.getByText(/This page exists to show front-end engineering judgment/i)
     ).toBeInTheDocument();

@@ -1,13 +1,14 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { SafeThemeProvider } from '@/components/SafeThemeProvider';
 import { HelmetProvider } from 'react-helmet-async';
 import { CommandPaletteProvider } from '@/components/CommandPalette';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import AccessibilityEnhancer from '@/components/AccessibilityEnhancer';
+import { MotionConfig } from 'framer-motion';
+import { focusPageDestination } from '@/hooks/useSectionNavigation';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import Index from './pages/Index';
 
@@ -16,16 +17,59 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Games = lazy(() => import('./pages/Games'));
 
+const RouteDestination = ({ children }: { children: ReactNode }) => {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (!hash) focusPageDestination();
+  }, [pathname, hash]);
+
+  return children;
+};
+
 const AppContent = () => (
   <>
-    <AccessibilityEnhancer />
-    <Suspense fallback={<LoadingSpinner />}>
+    <Suspense
+      fallback={
+        <main>
+          <LoadingSpinner className="min-h-[50vh]" />
+        </main>
+      }
+    >
       <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/games" element={<Games />} />
+        <Route
+          path="/"
+          element={
+            <RouteDestination>
+              <Index />
+            </RouteDestination>
+          }
+        />
+        <Route
+          path="/privacy"
+          element={
+            <RouteDestination>
+              <Privacy />
+            </RouteDestination>
+          }
+        />
+        <Route
+          path="/games"
+          element={
+            <RouteDestination>
+              <Games />
+            </RouteDestination>
+          }
+        />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route path="*" element={<NotFound />} />
+        <Route
+          path="*"
+          element={
+            <RouteDestination>
+              <NotFound />
+            </RouteDestination>
+          }
+        />
       </Routes>
     </Suspense>
   </>
@@ -40,7 +84,9 @@ const App = () => (
             <CommandPaletteProvider>
               <Toaster />
               <Sonner />
-              <AppContent />
+              <MotionConfig reducedMotion="user">
+                <AppContent />
+              </MotionConfig>
             </CommandPaletteProvider>
           </BrowserRouter>
         </TooltipProvider>

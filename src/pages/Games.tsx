@@ -1,6 +1,5 @@
-import { useMemo, useState, type ComponentType } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Code2, Cpu, ExternalLink, Gamepad2, Github, Grid3x3 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -161,7 +160,7 @@ const GameShowcaseCard = ({ game, onLaunch }: GameShowcaseCardProps) => (
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center"
+              className="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center"
               style={{ backgroundColor: 'hsl(var(--primary) / 0.1)' }}
             >
               <game.icon className="w-7 h-7 text-primary" />
@@ -222,7 +221,9 @@ const GameShowcaseCard = ({ game, onLaunch }: GameShowcaseCardProps) => (
 
         <div className="card-action-stack">
           <Button
+            id={`launch-${game.id}`}
             onClick={() => onLaunch(game.id)}
+            aria-label={`Open Demo: ${game.name}`}
             className="card-action-button gradient-primary"
             size="lg"
           >
@@ -233,7 +234,7 @@ const GameShowcaseCard = ({ game, onLaunch }: GameShowcaseCardProps) => (
               href={game.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View source for ${game.name}`}
+              aria-label={`View Source for ${game.name}`}
             >
               <Code2 className="w-4 h-4 mr-2" />
               View Source
@@ -246,11 +247,19 @@ const GameShowcaseCard = ({ game, onLaunch }: GameShowcaseCardProps) => (
 );
 
 const Games = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
   const [activeGame, setActiveGame] = useState<GameId | null>(null);
+  const lastGame = useRef<GameId | null>(null);
+  const gameHeading = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    if (activeGame) {
+      lastGame.current = activeGame;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      gameHeading.current?.focus({ preventScroll: true });
+    } else if (lastGame.current) {
+      document.getElementById(`launch-${lastGame.current}`)?.focus();
+    }
+  }, [activeGame]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -271,7 +280,18 @@ const Games = () => {
 
   if (activeGame) {
     const ActiveGameComponent = getGameComponent(activeGame);
-    return <ActiveGameComponent onBack={() => setActiveGame(null)} />;
+    return (
+      <main>
+        <h1
+          tabIndex={-1}
+          ref={gameHeading}
+          className="mx-auto mt-6 max-w-4xl px-4 text-3xl font-bold"
+        >
+          {GAME_SHOWCASES.find((game) => game.id === activeGame)?.name}
+        </h1>
+        <ActiveGameComponent onBack={() => setActiveGame(null)} />
+      </main>
+    );
   }
 
   return (
@@ -284,10 +304,9 @@ const Games = () => {
 
       <main className="min-h-screen pt-24 pb-16 px-4">
         <motion.div
-          ref={ref}
           variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
+          initial={false}
+          animate="visible"
           className="container mx-auto max-w-6xl"
         >
           <motion.div
@@ -303,8 +322,8 @@ const Games = () => {
                 <Badge variant="secondary">Real source links</Badge>
               </div>
               <div className="space-y-4">
-                <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  Interactive Engineering Demos
+                <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  Demos
                 </h1>
                 <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
                   This page exists to show front-end engineering judgment, not side entertainment.

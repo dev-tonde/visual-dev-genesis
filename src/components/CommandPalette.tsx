@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { SECTION_LABELS } from '@/config/navigation';
 import { PROFILE, downloadCv } from '@/config/profile';
 import { useSafeTheme } from '@/components/SafeThemeProvider';
 import { useSectionNavigation } from '@/hooks/useSectionNavigation';
@@ -83,6 +84,8 @@ const CommandPaletteDialog = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const pendingNavigation = useRef<(() => void) | null>(null);
 
   const commandGroups = useMemo<CommandGroup[]>(() => {
     const actions: CommandGroup[] = [
@@ -91,7 +94,7 @@ const CommandPaletteDialog = () => {
         actions: [
           {
             id: 'home',
-            label: 'Home',
+            label: PROFILE.fullName,
             description:
               location.pathname === '/'
                 ? 'Jump to the top of the portfolio.'
@@ -102,15 +105,23 @@ const CommandPaletteDialog = () => {
           },
           {
             id: 'about',
-            label: 'About',
-            description: 'Go to the skills and experience section.',
+            label: SECTION_LABELS.about,
+            description: 'Go to the skills section.',
             icon: User,
             searchText: 'about skills expertise experience background',
             action: () => navigateToSection('about'),
           },
           {
+            id: 'experience',
+            label: SECTION_LABELS.experience,
+            description: 'Review employment history and download the CV.',
+            icon: Briefcase,
+            searchText: 'experience background employment career',
+            action: () => navigateToSection('experience'),
+          },
+          {
             id: 'projects',
-            label: 'Projects',
+            label: SECTION_LABELS.projects,
             description: 'Browse curated case studies and live GitHub work.',
             icon: Briefcase,
             searchText: 'projects work portfolio github repos case studies',
@@ -118,7 +129,7 @@ const CommandPaletteDialog = () => {
           },
           {
             id: 'certifications',
-            label: 'Certifications',
+            label: SECTION_LABELS.certifications,
             description: 'Review credentials and technical certifications.',
             icon: Award,
             searchText: 'certifications certificates credentials achievements',
@@ -134,7 +145,7 @@ const CommandPaletteDialog = () => {
           },
           {
             id: 'contact',
-            label: 'Work with me',
+            label: SECTION_LABELS.contact,
             description: 'Jump to the enquiry section.',
             icon: Mail,
             searchText: 'contact hire email reach out whatsapp consultancy enquiry',
@@ -213,18 +224,37 @@ const CommandPaletteDialog = () => {
     return actions.filter((group) => group.actions.length > 0);
   }, [location.pathname, mounted, navigate, navigateToSection, setTheme, theme]);
 
-  const handleSelect = (action: () => void) => {
+  const handleSelect = (command: CommandAction, group: CommandGroup) => {
+    if (group.heading === 'Navigate') {
+      pendingNavigation.current = command.action;
+    } else {
+      command.action();
+    }
     setOpen(false);
-    action();
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
-        className="overflow-hidden p-0 shadow-lg border-0 glass max-w-[680px]"
+        className="p-0 shadow-lg max-w-[680px]"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
+          returnFocus.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
           inputRef.current?.focus();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setOpen(false);
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          if (pendingNavigation.current) {
+            const navigateToDestination = pendingNavigation.current;
+            pendingNavigation.current = null;
+            navigateToDestination();
+          } else {
+            returnFocus.current?.focus({ preventScroll: true });
+          }
         }}
       >
         <DialogHeader className="px-4 pt-4 pb-0">
@@ -244,11 +274,11 @@ const CommandPaletteDialog = () => {
               ref={inputRef}
               aria-label="Search quick actions"
               placeholder="Jump to case studies, contact, or demos..."
-              className="flex h-12 w-full rounded-md bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-12 w-full rounded-md bg-transparent text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
             />
           </div>
 
-          <Command.List className="max-h-[420px] overflow-y-auto overflow-x-hidden px-2 py-2">
+          <Command.List className="max-h-[min(420px,55dvh)] overflow-y-auto overflow-x-hidden px-2 py-2">
             <Command.Empty className="px-4 py-8 text-center text-sm text-muted-foreground">
               No matching actions found.
             </Command.Empty>
@@ -259,7 +289,7 @@ const CommandPaletteDialog = () => {
                   <Command.Item
                     key={command.id}
                     value={`${command.label} ${command.description} ${command.searchText}`}
-                    onSelect={() => handleSelect(command.action)}
+                    onSelect={() => handleSelect(command, group)}
                     className="mx-2 flex cursor-default select-none items-start gap-3 rounded-md px-3 py-3 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
                   >
                     <command.icon
@@ -268,7 +298,7 @@ const CommandPaletteDialog = () => {
                     />
                     <div className="min-w-0">
                       <div className="font-medium">{command.label}</div>
-                      <div className="text-xs text-muted-foreground">{command.description}</div>
+                      <div className="text-xs text-current opacity-90">{command.description}</div>
                     </div>
                   </Command.Item>
                 ))}
@@ -292,6 +322,7 @@ export const CommandPaletteProvider = ({ children }: CommandPaletteProviderProps
   useHotkeys(
     'mod+k',
     (event) => {
+      if (document.querySelector('[aria-modal="true"], [role="dialog"][data-state="open"]')) return;
       event.preventDefault();
       setOpen(true);
     },
@@ -317,7 +348,6 @@ export const CommandPaletteTrigger = ({ mobile = false }: CommandPaletteTriggerP
       <Button
         variant="ghost"
         size="icon"
-        className="md:hidden"
         onClick={() => setOpen(true)}
         aria-label="Open quick actions"
         aria-haspopup="dialog"

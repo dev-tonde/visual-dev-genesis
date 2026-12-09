@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
@@ -11,12 +10,6 @@ interface Skill {
 }
 
 const SkillsVisualization = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-    rootMargin: '0px 0px -80px 0px',
-  });
-
   const skills: Skill[] = [
     { name: 'React', level: 95, category: 'frontend', color: 'hsl(var(--primary))' },
     { name: 'TypeScript', level: 90, category: 'frontend', color: 'hsl(var(--secondary))' },
@@ -84,10 +77,9 @@ const SkillsVisualization = () => {
   return (
     <section className="py-16">
       <motion.div
-        ref={ref}
         variants={containerVariants}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
+        initial={false}
+        animate="visible"
         className="max-w-6xl mx-auto"
       >
         <motion.div variants={itemVariants} className="text-center mb-12">
@@ -105,7 +97,7 @@ const SkillsVisualization = () => {
             <Card className="glass-vibrant border-0 p-6">
               <h4 className="text-xl font-semibold mb-6">Proficiency Levels</h4>
               <div className="space-y-4">
-                {skills.map((skill, index) => (
+                {skills.map((skill) => (
                   <div key={skill.name} className="space-y-2">
                     <div className="flex justify-between items-center">
                       <span className="font-medium flex items-center gap-2">
@@ -117,26 +109,9 @@ const SkillsVisualization = () => {
                       <span className="text-sm text-muted-foreground">{skill.level}%</span>
                     </div>
                     <div className="relative h-3 bg-muted rounded-full overflow-hidden">
-                      <motion.div
-                        className="absolute top-0 left-0 h-full rounded-full"
-                        style={{ backgroundColor: skill.color }}
-                        initial={{ width: 0 }}
-                        animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-                        transition={{
-                          duration: 1.5,
-                          delay: index * 0.1,
-                          ease: 'easeOut',
-                        }}
-                      />
-                      <motion.div
-                        className="absolute top-0 left-0 h-full w-full bg-gradient-to-r from-transparent to-white/20 rounded-full"
-                        initial={{ x: '-100%' }}
-                        animate={inView ? { x: '100%' } : { x: '-100%' }}
-                        transition={{
-                          duration: 1.5,
-                          delay: index * 0.1 + 0.5,
-                          ease: 'easeOut',
-                        }}
+                      <div
+                        className="absolute inset-y-0 left-0 rounded-full"
+                        style={{ backgroundColor: skill.color, width: `${skill.level}%` }}
                       />
                     </div>
                   </div>
@@ -149,7 +124,7 @@ const SkillsVisualization = () => {
           <motion.div variants={itemVariants}>
             <Card className="glass-vibrant border-0 p-6">
               <h4 className="text-xl font-semibold mb-6">Category Overview</h4>
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6 min-[420px]:grid-cols-3">
                 {categories.map((category) => {
                   const categorySkills = skills.filter((s) => s.category === category);
                   const averageLevel = Math.round(
@@ -160,7 +135,7 @@ const SkillsVisualization = () => {
                   return (
                     <div key={category} className="text-center">
                       <div className="relative w-20 h-20 mx-auto mb-3">
-                        <svg className="w-20 h-20 transform -rotate-90">
+                        <svg aria-hidden="true" className="w-20 h-20 transform -rotate-90">
                           <circle
                             cx="40"
                             cy="40"
@@ -171,7 +146,7 @@ const SkillsVisualization = () => {
                             className="text-muted"
                             opacity="0.3"
                           />
-                          <motion.circle
+                          <circle
                             cx="40"
                             cy="40"
                             r="32"
@@ -179,15 +154,8 @@ const SkillsVisualization = () => {
                             stroke="hsl(var(--primary))"
                             strokeWidth="4"
                             strokeLinecap="round"
-                            initial={{ pathLength: 0 }}
-                            animate={
-                              inView ? { pathLength: averageLevel / 100 } : { pathLength: 0 }
-                            }
-                            transition={{ duration: 2, delay: 0.5 }}
-                            style={{
-                              pathLength: averageLevel / 100,
-                              strokeDasharray: '201.06 201.06',
-                            }}
+                            pathLength="100"
+                            strokeDasharray={`${averageLevel} 100`}
                           />
                         </svg>
                         <div className="absolute inset-0 flex items-center justify-center">
