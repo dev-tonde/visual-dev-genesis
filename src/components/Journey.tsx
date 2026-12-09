@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Briefcase, Download, Code2, Palette, Gamepad2, Music, Coffee, Plane } from 'lucide-react';
@@ -8,12 +7,6 @@ import { EXPERIENCE } from '@/config/experience';
 import { PROFILE } from '@/config/profile';
 
 const Journey = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-    rootMargin: '0px 0px -80px 0px',
-  });
-
   const hobbies = [
     { icon: Code2, name: 'Coding', color: 'hsl(var(--primary))' },
     { icon: Palette, name: 'Design', color: 'hsl(var(--secondary))' },
@@ -48,10 +41,9 @@ const Journey = () => {
   return (
     <section id="journey" className="section-shell section-anchor px-4">
       <motion.div
-        ref={ref}
         variants={containerVariants}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
+        initial={false}
+        animate="visible"
         className="max-w-4xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-12">

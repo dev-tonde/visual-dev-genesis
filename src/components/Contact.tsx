@@ -1,16 +1,9 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
 import ContactForm from '@/components/ContactForm';
 import ContactInfo from '@/components/ContactInfo';
 import SectionHeading from '@/components/SectionHeading';
 
 const Contact = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-    rootMargin: '0px 0px -80px 0px',
-  });
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -42,10 +35,9 @@ const Contact = () => {
     >
       <div className="container mx-auto">
         <motion.div
-          ref={ref}
           variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
+          initial={false}
+          animate="visible"
           className="max-w-6xl mx-auto"
         >
           <motion.div variants={itemVariants} className="mb-16">
@@ -56,7 +48,7 @@ const Contact = () => {
             />
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <ContactForm variants={itemVariants} />
             <ContactInfo variants={itemVariants} />
           </div>

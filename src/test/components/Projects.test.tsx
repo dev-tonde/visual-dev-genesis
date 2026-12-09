@@ -144,7 +144,9 @@ describe('Projects', () => {
 
     render(<Projects />);
 
-    expect(screen.getByText(/GitHub projects are temporarily unavailable/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /GitHub projects are temporarily unavailable/i })
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /view github profile/i })).toHaveAttribute(
       'href',
       'https://github.com/dev-tonde'
