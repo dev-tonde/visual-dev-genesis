@@ -72,9 +72,13 @@ const Contact = () => {
                   <CardTitle className="text-2xl">Quick enquiry</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <Suspense fallback={<EnquiryFallback />}>
-                    {inView ? <ContactForm /> : <EnquiryFallback />}
-                  </Suspense>
+                  {inView ? (
+                    <Suspense fallback={<EnquiryFallback />}>
+                      <ContactForm />
+                    </Suspense>
+                  ) : (
+                    <EnquiryFallback />
+                  )}
                   <EnquiryEmail />
                 </CardContent>
               </Card>

@@ -51,9 +51,13 @@ const Index = () => {
               title={SECTION_LABELS.certifications}
               description="Professional certificates and formal education behind the work."
             />
-            <Suspense fallback={<CertificationsSkeleton />}>
-              {clientReady ? <CertificationsLazy /> : <CertificationsSkeleton />}
-            </Suspense>
+            {clientReady ? (
+              <Suspense fallback={<CertificationsSkeleton />}>
+                <CertificationsLazy />
+              </Suspense>
+            ) : (
+              <CertificationsSkeleton />
+            )}
           </section>
           <Contact />
         </main>

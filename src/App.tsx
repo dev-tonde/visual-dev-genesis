@@ -29,52 +29,53 @@ const RouteDestination = ({ children }: { children: ReactNode }) => {
   return children;
 };
 
+const LazyRouteDestination = ({ children }: { children: ReactNode }) => (
+  <Suspense
+    fallback={
+      <main>
+        <LoadingSpinner className="min-h-[50vh]" />
+      </main>
+    }
+  >
+    <RouteDestination>{children}</RouteDestination>
+  </Suspense>
+);
+
 const AppContent = () => (
-  <>
-    <Suspense
-      fallback={
-        <main>
-          <LoadingSpinner className="min-h-[50vh]" />
-        </main>
+  <Routes>
+    <Route
+      path="/"
+      element={
+        <RouteDestination>
+          <Index />
+        </RouteDestination>
       }
-    >
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <RouteDestination>
-              <Index />
-            </RouteDestination>
-          }
-        />
-        <Route
-          path="/privacy"
-          element={
-            <RouteDestination>
-              <Privacy />
-            </RouteDestination>
-          }
-        />
-        <Route
-          path="/games"
-          element={
-            <RouteDestination>
-              <Games />
-            </RouteDestination>
-          }
-        />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route
-          path="*"
-          element={
-            <RouteDestination>
-              <NotFound />
-            </RouteDestination>
-          }
-        />
-      </Routes>
-    </Suspense>
-  </>
+    />
+    <Route
+      path="/privacy"
+      element={
+        <LazyRouteDestination>
+          <Privacy />
+        </LazyRouteDestination>
+      }
+    />
+    <Route
+      path="/games"
+      element={
+        <LazyRouteDestination>
+          <Games />
+        </LazyRouteDestination>
+      }
+    />
+    <Route
+      path="*"
+      element={
+        <LazyRouteDestination>
+          <NotFound />
+        </LazyRouteDestination>
+      }
+    />
+  </Routes>
 );
 
 const App = () => (
