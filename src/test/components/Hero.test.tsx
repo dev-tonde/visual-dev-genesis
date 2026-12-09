@@ -1,6 +1,6 @@
 import { createElement, type ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Hero from '@/components/Hero';
 
@@ -61,13 +61,17 @@ describe('Hero Component', () => {
     expect(heroSection).toBeTruthy();
   });
 
-  it('contains navigation elements', () => {
+  it('leads with the full name and role and offers one action', () => {
     render(
       <MemoryRouter>
         <Hero />
       </MemoryRouter>
     );
-    const links = document.querySelectorAll('a');
-    expect(links.length).toBeGreaterThan(0);
+    const hero = screen.getByRole('region', { name: 'Tonderai Matanga' });
+    expect(within(hero).getByRole('heading', { level: 1 })).toHaveTextContent('Tonderai Matanga');
+    expect(within(hero).getByText('Senior Front-End Developer & Team Lead')).toBeInTheDocument();
+    expect(within(hero).getByRole('button', { name: 'View selected work' })).toBeInTheDocument();
+    expect(within(hero).getAllByRole('button')).toHaveLength(1);
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
   });
 });

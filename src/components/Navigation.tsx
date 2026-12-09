@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import ThemeSwitch from '@/components/ThemeSwitch';
 import { CommandPaletteTrigger } from '@/components/CommandPalette';
-import { downloadCv } from '@/config/profile';
+import { PROFILE } from '@/config/profile';
 import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 
 // Hook to detect reduced motion preference
@@ -102,6 +102,7 @@ const Navigation = () => {
   const menuItems = [
     { name: 'Home', id: 'hero', type: 'scroll' as const },
     { name: 'About', id: 'about', type: 'scroll' as const },
+    { name: 'Experience', id: 'experience', type: 'scroll' as const },
     { name: 'Projects', id: 'projects', type: 'scroll' as const },
     { name: 'Certifications', id: 'certifications', type: 'scroll' as const },
     { name: 'Demos', id: 'games', type: 'link' as const },
@@ -140,8 +141,8 @@ const Navigation = () => {
               Tonderai
             </motion.button>
 
-            {/* Desktop Menu - Hidden below 1024px */}
-            <div className="hidden lg:flex items-center space-x-2">
+            {/* Desktop Menu - Hidden below 1280px */}
+            <div className="hidden xl:flex items-center space-x-2">
               {menuItems.map((item) =>
                 item.type === 'link' ? (
                   <Link
@@ -170,17 +171,19 @@ const Navigation = () => {
               )}
               <CommandPaletteTrigger />
               <ThemeSwitch />
-              <Button variant="outline" size="sm" onClick={downloadCv} className="glass">
-                <Download className="w-4 h-4 mr-2" />
-                CV
+              <Button variant="outline" size="sm" asChild className="glass">
+                <a href={PROFILE.cvHref} download={PROFILE.cvFileName}>
+                  <Download className="w-4 h-4 mr-2" aria-hidden="true" />
+                  Download CV (PDF)
+                </a>
               </Button>
               <Button onClick={() => scrollToSection('contact')} className="gradient-primary">
                 Work with me
               </Button>
             </div>
 
-            {/* Mobile & Tablet Menu Button - Shows below 1024px */}
-            <div className="lg:hidden flex items-center space-x-2">
+            {/* Mobile & Tablet Menu Button - Shows below 1280px */}
+            <div className="xl:hidden flex items-center space-x-2">
               <CommandPaletteTrigger mobile />
               <ThemeSwitch />
               <Button
@@ -207,7 +210,7 @@ const Navigation = () => {
             <motion.div
               ref={mobileMenuRef}
               id="mobile-menu"
-              className="lg:hidden mt-4 relative z-50"
+              className="xl:hidden mt-4 relative z-50 max-h-[calc(100dvh-7rem)] overflow-y-auto"
               role="dialog"
               aria-modal="true"
               aria-labelledby="mobile-menu-title"
@@ -245,9 +248,11 @@ const Navigation = () => {
                     </button>
                   )
                 )}
-                <Button variant="outline" onClick={downloadCv} className="w-full glass mt-4">
-                  <Download className="w-4 h-4 mr-2" />
-                  Download CV
+                <Button variant="outline" asChild className="w-full glass mt-4">
+                  <a href={PROFILE.cvHref} download={PROFILE.cvFileName}>
+                    <Download className="w-4 h-4 mr-2" aria-hidden="true" />
+                    Download CV (PDF)
+                  </a>
                 </Button>
                 <Button
                   onClick={() => scrollToSection('contact')}

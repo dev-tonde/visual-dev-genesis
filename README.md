@@ -9,7 +9,7 @@ Built with React, TypeScript, Vite, Tailwind, and the GitHub API. No database, n
 - Node.js 18+
 - npm 10+
 
-With no environment variables, the portfolio offers direct email for enquiries.
+With no environment variables, the portfolio offers WhatsApp and direct email for enquiries.
 
 ## Local Setup
 
@@ -26,7 +26,7 @@ cd visual-dev-genesis
 npm install
 ```
 
-3. To enable WhatsApp, set `VITE_WHATSAPP_NUMBER` in `.env.local` to the confirmed professional number in international digits without a plus sign or spaces. Leave it blank for email only.
+3. Optionally create an `.env.local` file to override the WhatsApp number or run in email-only mode.
 
 4. Start the development server.
 
@@ -38,7 +38,7 @@ The app runs at `http://localhost:5173`.
 
 ## Enquiries and selected work
 
-Set `VITE_WHATSAPP_NUMBER` in the deployment build environment to enable the WhatsApp form. The value is public. The form creates an editable draft and opens WhatsApp, where the visitor can choose to send it. Direct email uses a `mailto:` link. The existing `/api/contact` endpoint remains independent of the site enquiry flow.
+The WhatsApp form defaults to the confirmed public number in `src/config/profile.ts`. An explicit `VITE_WHATSAPP_NUMBER` overrides it. Set the variable to an empty string for email-only mode. The form creates an editable draft and opens WhatsApp, where the visitor can choose to send it. Direct email uses a `mailto:` link. The existing `/api/contact` endpoint remains independent of the site enquiry flow.
 
 The live repository showcase uses the case studies in `src/config/projectCaseStudies.ts` as its allowlist. Add only approved public projects and demo URLs there.
 
@@ -86,7 +86,7 @@ The GitHub integration is intentionally honest. Common causes:
 
 ### The enquiry section only offers email
 
-Check that the build has a confirmed `VITE_WHATSAPP_NUMBER` containing international digits without a plus sign or spaces.
+Check whether the build overrides the default number with a blank or invalid `VITE_WHATSAPP_NUMBER`. A valid override contains international digits without a plus sign or spaces.
 
 ### I want a clean install
 

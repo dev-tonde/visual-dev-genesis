@@ -5,6 +5,7 @@ export const PROFILE = {
   emailHref: 'mailto:hello@iamtonde.co.za',
   phoneDisplay: '+27 (0)81 432 1220',
   phoneHref: 'tel:+27814321220',
+  whatsappNumber: '27814321220',
   locationDisplay: 'Cape Town, South Africa',
   locationHref: 'https://maps.google.com/?q=Cape+Town,South+Africa',
   githubUrl: 'https://github.com/dev-tonde',

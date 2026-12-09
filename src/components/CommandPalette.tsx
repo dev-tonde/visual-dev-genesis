@@ -168,7 +168,7 @@ const CommandPaletteDialog = () => {
         actions: [
           {
             id: 'cv',
-            label: 'Download CV',
+            label: 'Download CV (PDF)',
             description: 'Download the latest resume as a PDF.',
             icon: Download,
             searchText: 'cv resume download pdf',

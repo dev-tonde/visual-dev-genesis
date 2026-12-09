@@ -20,7 +20,7 @@ interface ContactFormProps {
 }
 
 const ContactForm = ({ variants }: ContactFormProps) => {
-  const number = import.meta.env.VITE_WHATSAPP_NUMBER?.trim() ?? '';
+  const number = (import.meta.env.VITE_WHATSAPP_NUMBER ?? PROFILE.whatsappNumber).trim();
   const whatsappAvailable = isWhatsAppNumber(number);
   const form = useForm({ defaultValues: { name: '', topic: '' } });
 

@@ -32,7 +32,7 @@ A Vercel-hosted React SPA with WhatsApp and direct email enquiries. The existing
 
 ## Enquiry flow
 
-`ContactForm.tsx` uses the visitor’s first name and selected topic to build a WhatsApp draft URL in the browser. It opens the draft in WhatsApp for the visitor to edit and send. The build-time `VITE_WHATSAPP_NUMBER` is public and must be a confirmed professional WhatsApp number in international digits. The direct email link works without it.
+`ContactForm.tsx` uses the visitor’s first name and selected topic to build a WhatsApp draft URL in the browser. It opens the draft in WhatsApp for the visitor to edit and send. The form defaults to the confirmed public number in `src/config/profile.ts`. The optional public build-time `VITE_WHATSAPP_NUMBER` overrides it. A blank or invalid override leaves direct email available.
 
 ## Existing contact endpoint
 

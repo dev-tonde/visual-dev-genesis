@@ -22,6 +22,7 @@ Senior Front-End Developer with 8+ years of experience building accessible, high
 
 ### Senior Front-End Developer | Retail Capital (TymeBank) | Jul 2021 – Present
 
+- Manage six direct reports and build customer-facing web applications across the company’s fintech client portfolio.
 - Build and maintain customer-facing web apps with React, Next.js, and TypeScript, using SSR/SSG, dynamic routing, and SEO-driven delivery.
 - Improved performance and Core Web Vitals by 40%+ (load times) through code-splitting, lazy loading, bundle analysis, and Lighthouse-driven optimisation.
 - Shipped reusable component libraries (Tailwind CSS/Storybook) with designers and backend engineers to standardise UI across products.
@@ -32,7 +33,8 @@ Senior Front-End Developer with 8+ years of experience building accessible, high
 ### Front-End Developer | Bet.co.za | Sep 2019 – Jun 2021
 
 - Revamped key betting platform surfaces with React and TypeScript, improving engagement and reducing feature delivery time through reusable components.
-- Developed and maintained the custom WordPress theme for the platform blog (central.bet.co.za): PHP templates, hooks/filters, custom post types/taxonomies, and a performance-focused front end.
+- Owned the WordPress theme project for central.bet.co.za from start to finish, including development and maintenance. Built PHP templates, hooks, filters, and custom post types and taxonomies.
+- Served as the sole front-end developer for the Bet.co.za app, responsible for building its user interface.
 - Optimised blog templates for SEO and page speed (caching, asset optimisation, image/script loading strategies) with responsive, mobile-first layouts.
 - Integrated front-end components with internal Bet-Tech services via REST APIs and AJAX; implemented analytics instrumentation and A/B testing support.
 - Built JavaScript-driven UI features and interactive widgets (jQuery/AJAX where appropriate), ensuring cross-browser compatibility under high traffic.

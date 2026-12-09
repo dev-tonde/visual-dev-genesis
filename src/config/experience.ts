@@ -1,4 +1,4 @@
-// Professional experience, kept in sync with the CV (single source of truth).
+// Professional experience, kept in sync with the downloadable CV.
 export interface ExperienceEntry {
   company: string;
   title: string;
@@ -15,6 +15,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     summary:
       'Build and maintain customer-facing web apps with React, Next.js, and TypeScript, using server-side rendering and static generation. Integrate the UI with REST and GraphQL services.',
     highlights: [
+      'Manage six direct reports and build customer-facing web applications across the company’s fintech client portfolio.',
       'Improved load times by 40%+ through code-splitting, lazy loading, and Lighthouse analysis',
       'Build responsive interfaces to WCAG 2.1 and test across browsers',
       'Build reusable UI with Tailwind CSS and Storybook, and run Jest, React Testing Library, and Cypress tests in GitHub Actions',
@@ -27,7 +28,8 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     summary:
       'Reworked betting platform interfaces with React and TypeScript and connected them to internal REST APIs.',
     highlights: [
-      'Built and maintained the WordPress theme for central.bet.co.za using PHP templates, hooks, filters, and custom post types',
+      'Owned the WordPress theme project for central.bet.co.za from start to finish, including development and maintenance.',
+      'Served as the sole front-end developer for the Bet.co.za app, responsible for building its user interface.',
       'Optimised mobile-first blog templates for search and page speed',
       'Instrumented analytics, supported A/B tests, and built cross-browser UI features for a high-traffic platform',
     ],
