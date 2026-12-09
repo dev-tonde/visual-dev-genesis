@@ -35,7 +35,7 @@ vi.mock('framer-motion', () => {
             Object.entries(props).filter(([key]) => !motionOnlyProps.has(key))
           );
 
-          return createElement(tag as string, { ...domProps, ref }, children);
+          return createElement(tag as string, { ...domProps, ref }, children as ReactNode);
         }),
     }
   );

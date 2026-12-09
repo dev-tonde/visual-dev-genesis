@@ -3,11 +3,12 @@ import { ArrowLeft, Shield, Eye, Database, Globe, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { PROFILE } from '@/config/profile';
 import SEOHead from '@/components/SEOHead';
 import { Link } from 'react-router-dom';
 
 const Privacy = () => {
-  const lastUpdated = 'July 2026';
+  const lastUpdated = 'December 2026';
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
@@ -65,8 +66,7 @@ const Privacy = () => {
                 <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
                   <p className="text-sm font-medium text-primary">
                     <strong>No tracking:</strong> This site uses no analytics, no tracking cookies,
-                    and no advertising. The only personal data we ever receive is what you choose to
-                    send through the contact form.
+                    and no advertising.
                   </p>
                 </div>
               </CardContent>
@@ -82,18 +82,12 @@ const Privacy = () => {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <h3 className="font-semibold mb-2">Contact Form Data</h3>
-                  <p className="text-muted-foreground mb-2">
-                    When you use our contact form, we collect:
-                  </p>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-1">
-                    <li>Your name</li>
-                    <li>Email address</li>
-                    <li>Message content</li>
-                  </ul>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Your message is delivered directly to my inbox by an email delivery service. It
-                    is not stored in any database and is used solely to respond to your inquiry.
+                  <h3 className="font-semibold mb-2">Quick enquiries</h3>
+                  <p className="text-muted-foreground">
+                    When WhatsApp is available, your browser uses your first name and selected topic
+                    to prepare a draft. Continuing passes the draft to WhatsApp. The website does
+                    not submit these fields to its server or store them. You can edit the draft in
+                    WhatsApp and choose whether to send it.
                   </p>
                 </div>
 
@@ -128,11 +122,10 @@ const Privacy = () => {
               <CardContent>
                 <div className="space-y-4">
                   <div>
-                    <h3 className="font-semibold mb-2">Contact Form Submissions</h3>
+                    <h3 className="font-semibold mb-2">Messages you send</h3>
                     <p className="text-muted-foreground">
-                      Information from contact forms is used exclusively to respond to your
-                      inquiries. We do not share this information with third parties or use it for
-                      marketing purposes.
+                      I use the information you send by WhatsApp or email to respond to your
+                      enquiry.
                     </p>
                   </div>
 
@@ -154,11 +147,11 @@ const Privacy = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <h3 className="font-semibold mb-2">Email Service (Resend)</h3>
+                  <h3 className="font-semibold mb-2">WhatsApp and email</h3>
                   <p className="text-muted-foreground">
-                    Contact form submissions are processed through Resend to send email
-                    notifications. Resend processes your email data according to their privacy
-                    policy.
+                    WhatsApp handles the draft and any message you send under its own privacy
+                    policy. The direct email link opens your email app, and your email provider
+                    handles any message you send.
                   </p>
                 </div>
 
@@ -215,7 +208,10 @@ const Privacy = () => {
                 </p>
                 <div className="space-y-2">
                   <p>
-                    <strong>Email:</strong> hello@iamtonde.co.za
+                    <strong>Email:</strong>{' '}
+                    <a className="underline" href={PROFILE.emailHref}>
+                      {PROFILE.email}
+                    </a>
                   </p>
                   <p>
                     <strong>Response Time:</strong> We aim to respond within 48 hours

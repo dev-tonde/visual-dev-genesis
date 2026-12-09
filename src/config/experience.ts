@@ -1,4 +1,4 @@
-// Professional experience, kept in sync with the CV (single source of truth).
+// Professional experience, kept in sync with the downloadable CV.
 export interface ExperienceEntry {
   company: string;
   title: string;
@@ -13,11 +13,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     title: 'Senior Front-End Developer',
     period: 'Jul 2021 – Present',
     summary:
-      'Customer-facing web apps with React, Next.js, and TypeScript (SSR/SSG), integrated with REST and GraphQL services.',
+      'Build and maintain customer-facing web apps with React, Next.js, and TypeScript, using server-side rendering and static generation. Integrate the UI with REST and GraphQL services.',
     highlights: [
-      '40%+ faster load times via code-splitting, lazy loading, and Lighthouse-driven optimisation',
-      'Accessible, responsive UI (WCAG 2.1) with cross-browser testing',
-      'Reusable component libraries (Tailwind CSS/Storybook) and automated tests (Jest/RTL/Cypress) on GitHub Actions CI',
+      'Manage six direct reports and build customer-facing web applications across the company’s fintech client portfolio.',
+      'Improved load times by 40%+ through code-splitting, lazy loading, and Lighthouse analysis',
+      'Build responsive interfaces to WCAG 2.1 and test across browsers',
+      'Build reusable UI with Tailwind CSS and Storybook, and run Jest, React Testing Library, and Cypress tests in GitHub Actions',
     ],
   },
   {
@@ -25,11 +26,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     title: 'Front-End Developer',
     period: 'Sep 2019 – Jun 2021',
     summary:
-      'Revamped key betting platform surfaces with React and TypeScript, integrating with internal services via REST APIs.',
+      'Reworked betting platform interfaces with React and TypeScript and connected them to internal REST APIs.',
     highlights: [
-      'Built and maintained the custom WordPress theme for central.bet.co.za (PHP templates, hooks/filters, custom post types)',
-      'Optimised blog templates for SEO and page speed with responsive, mobile-first layouts',
-      'Analytics instrumentation and A/B testing support under high traffic',
+      'Owned the WordPress theme project for central.bet.co.za from start to finish, including development and maintenance.',
+      'Served as the sole front-end developer for the Bet.co.za app, responsible for building its user interface.',
+      'Optimised mobile-first blog templates for search and page speed',
+      'Instrumented analytics, supported A/B tests, and built cross-browser UI features for a high-traffic platform',
     ],
   },
   {

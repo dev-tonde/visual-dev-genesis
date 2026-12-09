@@ -21,7 +21,7 @@ const Projects = () => {
     rootMargin: '0px 0px -80px 0px',
   });
 
-  const { repos, loading, status, error, refetch, profileUrl, username } = useGitHubRepos();
+  const { repos, loading, status, error, refetch, profileUrl } = useGitHubRepos();
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -151,15 +151,15 @@ const Projects = () => {
     }
 
     if (status === 'empty') {
-      return `Case studies are curated below. There are currently no public repositories available on ${username}'s GitHub profile.`;
+      return 'Case studies are available below. No approved public repositories are available in the live feed right now.';
     }
 
     if (hasPartialProjectData) {
-      return 'Curated case studies sit above a live GitHub repository feed, with demo links shown only when they are explicitly configured or published in the repository.';
+      return 'Curated case studies sit above a live GitHub repository feed, with demo links shown only when they are approved for the showcase.';
     }
 
     return 'Curated case studies sit above a live GitHub repository feed so technical depth and current work are both visible.';
-  }, [hasPartialProjectData, loading, status, username]);
+  }, [hasPartialProjectData, loading, status]);
 
   const handleTagToggle = (tag: string) => {
     setSelectedFilters((prev) =>
@@ -205,8 +205,7 @@ const Projects = () => {
           <motion.div variants={itemVariants} className="mb-6 text-center">
             <h3 className="text-2xl font-bold md:text-3xl">Live Repository Feed</h3>
             <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-              This list stays connected to GitHub. The case studies above are curated write-ups; the
-              cards below remain live repo snapshots.
+              Live GitHub snapshots for the public repositories featured in the case studies above.
             </p>
           </motion.div>
 
@@ -256,10 +255,11 @@ const Projects = () => {
               animate={{ opacity: 1, y: 0 }}
             >
               <Github className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No public repositories available</h3>
+              <h3 className="text-lg font-semibold mb-2">
+                No approved public repositories available
+              </h3>
               <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                This section only shows verified public repositories. When new projects are
-                published on GitHub, they will appear here automatically.
+                This section shows approved repositories when they are publicly available on GitHub.
               </p>
               <Button variant="outline" asChild>
                 <a href={profileUrl} target="_blank" rel="noopener noreferrer">

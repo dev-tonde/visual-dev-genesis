@@ -1,4 +1,9 @@
-// GitHub API integration for fetching repositories
+import { PROJECT_CASE_STUDIES } from '@/config/projectCaseStudies';
+
+const approvedRepositories = new Map(
+  PROJECT_CASE_STUDIES.map((project) => [project.repoUrl, project])
+);
+
 export interface GitHubRepo {
   id: number;
   name: string;
@@ -12,6 +17,7 @@ export interface GitHubRepo {
   updated_at: string;
   created_at: string;
   fork: boolean;
+  private: boolean;
 }
 
 export type GitHubRepoFetchErrorKind = 'api' | 'network' | 'rate_limit' | 'invalid_response';
@@ -37,9 +43,8 @@ export class GitHubRepoFetchError extends Error {
   }
 }
 
-export const GITHUB_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || 'dev-tonde';
-const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN || '';
-const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=20`;
+export const GITHUB_USERNAME = 'dev-tonde';
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100&type=owner`;
 const MAX_RETRIES = 3;
 const BASE_DELAY_MS = 1000;
 const MAX_RATE_LIMIT_WAIT_MS = 300000;
@@ -85,7 +90,14 @@ const normalizeGitHubRepoError = (error: unknown) => {
 
 const sortGitHubRepos = (repos: GitHubRepo[]) =>
   repos
-    .filter((repo) => !repo.fork)
+    .flatMap((repo) => {
+      const approved = approvedRepositories.get(repo.html_url);
+      if (repo.private !== false || repo.fork || !approved || repo.name !== approved.repoName) {
+        return [];
+      }
+
+      return [{ ...repo, homepage: approved.liveUrl ?? null }];
+    })
     .sort((a, b) => {
       const aIsFeatured = a.topics?.includes('featured') || a.topics?.includes('portfolio');
       const bIsFeatured = b.topics?.includes('featured') || b.topics?.includes('portfolio');
@@ -119,10 +131,6 @@ export const fetchGitHubRepos = async (retryCount = 0): Promise<GitHubRepo[]> =>
     const headers: HeadersInit = {
       Accept: 'application/vnd.github.v3+json',
     };
-
-    if (GITHUB_TOKEN) {
-      headers.Authorization = `token ${GITHUB_TOKEN}`;
-    }
 
     const response = await fetch(GITHUB_API_URL, { headers });
 

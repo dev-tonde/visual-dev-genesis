@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Card, CardContent } from '@/components/ui/card';
-import { Briefcase, Code2, Palette, Gamepad2, Music, Coffee, Plane } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Briefcase, Download, Code2, Palette, Gamepad2, Music, Coffee, Plane } from 'lucide-react';
 import SectionHeading from '@/components/SectionHeading';
 import { EXPERIENCE } from '@/config/experience';
+import { PROFILE } from '@/config/profile';
 
 const Journey = () => {
   const [ref, inView] = useInView({
@@ -72,10 +74,8 @@ const Journey = () => {
                 </p>
                 <p>
                   My journey in tech started with a curiosity about how things work on the web. That
-                  curiosity evolved into a career where I get to solve complex problems, mentor
-                  junior developers, and stay at the forefront of web technologies. I believe in
-                  writing clean, maintainable code and creating interfaces that are both
-                  aesthetically pleasing and highly functional.
+                  curiosity led me to front-end development. I focus on writing maintainable code
+                  and building interfaces that are easy to use.
                 </p>
                 <p>
                   When I'm not coding, I'm constantly learning new technologies, contributing to
@@ -89,7 +89,17 @@ const Journey = () => {
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <h3 className="text-2xl font-bold mb-6 text-center">Experience</h3>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h3 id="experience" tabIndex={-1} className="section-anchor text-2xl font-bold">
+              Experience
+            </h3>
+            <Button variant="outline" asChild className="glass">
+              <a href={PROFILE.cvHref} download={PROFILE.cvFileName}>
+                <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                Download CV (PDF)
+              </a>
+            </Button>
+          </div>
           <div className="space-y-4 mb-12">
             {EXPERIENCE.map((role) => (
               <Card

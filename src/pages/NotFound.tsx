@@ -36,7 +36,7 @@ const floatingObjects = [
     animation: { x: [0, 10, -10, 0], y: [0, 8, -8, 0] },
     duration: 13,
   },
-] as const;
+];
 
 const NotFound = () => {
   const location = useLocation();

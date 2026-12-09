@@ -1,15 +1,15 @@
 # Tonderai Matanga Portfolio
 
-Portfolio of Tonderai Matanga — senior front-end developer (React, TypeScript, Next.js, WordPress, Drupal). Live at [iamtonde.co.za](https://iamtonde.co.za).
+Portfolio of Tonderai Matanga — Senior Front-End Developer & Team Lead (React, TypeScript, Next.js, WordPress, Drupal). Live at [iamtonde.co.za](https://iamtonde.co.za).
 
-Built with React, TypeScript, Vite, Tailwind, the GitHub API, and a single Vercel serverless function for contact email (Resend). No database, no auth, no analytics, no cookie banner.
+Built with React, TypeScript, Vite, Tailwind, and the GitHub API. No database, no auth, no analytics, no cookie banner.
 
 ## Requirements
 
 - Node.js 18+
 - npm 10+
 
-The site renders fully with zero environment variables. Env vars only enhance it (GitHub rate limits) or enable the contact form's email delivery in deployment.
+With no environment variables, the portfolio offers WhatsApp and direct email for enquiries.
 
 ## Local Setup
 
@@ -26,17 +26,7 @@ cd visual-dev-genesis
 npm install
 ```
 
-3. (Optional) Create `.env.local` in the project root.
-
-```env
-VITE_GITHUB_USERNAME=dev-tonde
-VITE_GITHUB_TOKEN=
-```
-
-Notes:
-
-- `VITE_GITHUB_TOKEN` is optional, but recommended. Without it, the projects section is more likely to hit GitHub rate limits.
-- `VITE_GITHUB_USERNAME` defaults to `dev-tonde` in code. Set it explicitly if you are adapting this repo for another profile.
+3. Optionally create an `.env.local` file to override the WhatsApp number or run in email-only mode.
 
 4. Start the development server.
 
@@ -46,19 +36,11 @@ npm run dev
 
 The app runs at `http://localhost:5173`.
 
-## Contact form (deployment)
+## Enquiries and selected work
 
-Contact submissions are handled by `api/contact.ts`, a Vercel serverless function that forwards messages via [Resend](https://resend.com). Configure these in the Vercel project settings (server-side only — never as `VITE_` variables):
+The WhatsApp form defaults to the confirmed public number in `src/config/profile.ts`. An explicit `VITE_WHATSAPP_NUMBER` overrides it. Set the variable to an empty string for email-only mode. The form creates an editable draft and opens WhatsApp, where the visitor can choose to send it. Direct email uses a `mailto:` link. The existing `/api/contact` endpoint remains independent of the site enquiry flow.
 
-```env
-RESEND_API_KEY=your_resend_api_key
-CONTACT_EMAIL=inbox-that-receives-submissions
-CONTACT_FROM="Portfolio <contact@your-verified-domain>"
-```
-
-If they are missing, the form fails gracefully with a "contact me directly" message — the rest of the site is unaffected. Locally, `vite dev` does not run the function; use `vercel dev` if you need to test the endpoint end-to-end.
-
-The endpoint is protected against abuse (rate limits per source, honeypot + timing bot checks, strict method/content-type/size/origin validation — see `ARCHITECTURE.md`). Optionally set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (server-side) to make rate limiting effective across serverless instances; without them it is best-effort per instance.
+The live repository showcase uses the case studies in `src/config/projectCaseStudies.ts` as its allowlist. Add only approved public projects and demo URLs there.
 
 ## Validation Commands
 
@@ -87,7 +69,7 @@ npm run preview     # Preview the built app locally
 
 The current tests focus on user-facing risk rather than broad coverage:
 
-- Contact form success, validation, and generic failure states
+- WhatsApp draft text and destination, required fields, and email fallback
 - Section navigation from `/` and from routed pages like `/games`
 - Projects loading, GitHub failure, filter-empty, and verified-link states
 
@@ -99,15 +81,12 @@ These tests do not require live network access.
 
 The GitHub integration is intentionally honest. Common causes:
 
-- `VITE_GITHUB_USERNAME` is wrong
 - GitHub is rate-limiting unauthenticated requests
 - the network request failed
 
-Set `VITE_GITHUB_TOKEN` locally if you need higher GitHub API limits.
+### The enquiry section only offers email
 
-### The contact form does not deliver email
-
-Check the Vercel function logs for `api/contact` and confirm `RESEND_API_KEY`, `CONTACT_EMAIL`, and `CONTACT_FROM` are set in the Vercel project. The frontend can be linted, tested, and built without these; only email delivery needs them.
+Check whether the build overrides the default number with a blank or invalid `VITE_WHATSAPP_NUMBER`. A valid override contains international digits without a plus sign or spaces.
 
 ### I want a clean install
 

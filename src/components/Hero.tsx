@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import DynamicGreeting from './DynamicGreeting';
-import { PROFILE, downloadCv } from '@/config/profile';
+import { PROFILE } from '@/config/profile';
 import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import HeroParticleBackground from '@/components/HeroParticleBackground';
 
@@ -48,102 +46,28 @@ const Hero = () => {
         animate="visible"
       >
         <motion.div className="mb-8" variants={itemVariants}>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-primary/80">
-            Developer Portfolio
-          </p>
           <h1
             id="hero-title"
-            className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-4"
+            className="text-5xl sm:text-6xl md:text-8xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-4"
           >
-            <DynamicGreeting />, I'm {PROFILE.firstName}
+            {PROFILE.fullName}
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-            Senior front-end developer building accessible, high-performance web experiences with
-            React, TypeScript, and Next.js.
+            Senior Front-End Developer &amp; Team Lead
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            I build accessible web experiences with React, TypeScript, and Next.js.
           </p>
         </motion.div>
 
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-          variants={itemVariants}
-        >
+        <motion.div variants={itemVariants}>
           <Button
             size="lg"
             className="gradient-primary"
             onClick={() => navigateToSection('projects')}
-            aria-label="View selected work and case studies"
           >
-            View Case Studies
+            View selected work
           </Button>
-
-          <Button
-            variant="outline"
-            size="lg"
-            className="glass hover:bg-primary/10 transition-smooth shadow-sm hover:shadow-md"
-            onClick={downloadCv}
-            aria-label="Download my CV as PDF"
-          >
-            <Download className="w-4 h-4 mr-2" aria-hidden="true" />
-            Download CV
-          </Button>
-
-          <Button
-            variant="outline"
-            size="lg"
-            className="glass hover:bg-primary/10 transition-smooth shadow-sm hover:shadow-md"
-            onClick={() => navigateToSection('contact')}
-            aria-label="Navigate to contact section"
-          >
-            Start a Conversation
-          </Button>
-        </motion.div>
-
-        <motion.div className="flex justify-center space-x-6 mb-16" variants={itemVariants}>
-          <motion.a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="interactive-icon-button glass h-12 w-12 hover:bg-primary/10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Visit my GitHub profile"
-          >
-            <Github className="w-6 h-6" aria-hidden="true" />
-          </motion.a>
-
-          <motion.a
-            href={PROFILE.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="interactive-icon-button glass h-12 w-12 hover:bg-primary/10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Visit my LinkedIn profile"
-          >
-            <Linkedin className="w-6 h-6" aria-hidden="true" />
-          </motion.a>
-
-          <motion.a
-            href={PROFILE.emailHref}
-            className="interactive-icon-button glass h-12 w-12 hover:bg-primary/10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Send me an email"
-          >
-            <Mail className="w-6 h-6" aria-hidden="true" />
-          </motion.a>
-        </motion.div>
-
-        <motion.div className="flex justify-center" variants={itemVariants}>
-          <motion.button
-            onClick={() => navigateToSection('about')}
-            className="interactive-icon-button h-11 w-11 hover:bg-primary/10"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            aria-label="Scroll down to about section"
-          >
-            <ArrowDown className="w-6 h-6" aria-hidden="true" />
-          </motion.button>
         </motion.div>
       </motion.div>
     </section>
