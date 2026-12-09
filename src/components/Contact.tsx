@@ -1,9 +1,25 @@
 import { motion } from 'framer-motion';
-import ContactForm from '@/components/ContactForm';
+import { lazy, Suspense } from 'react';
+import { useInView } from 'react-intersection-observer';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import EnquiryEmail from '@/components/EnquiryEmail';
 import ContactInfo from '@/components/ContactInfo';
 import SectionHeading from '@/components/SectionHeading';
 
+const ContactForm = lazy(() => import('@/components/ContactForm'));
+
+const EnquiryFallback = () => (
+  <p role="status" data-client-only className="text-sm text-muted-foreground">
+    Loading enquiry form…
+  </p>
+);
+
 const Contact = () => {
+  const { ref, inView } = useInView({
+    rootMargin: '480px 0px',
+    triggerOnce: true,
+    fallbackInView: true,
+  });
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -28,6 +44,7 @@ const Contact = () => {
 
   return (
     <section
+      ref={ref}
       id="contact"
       tabIndex={-1}
       aria-label="Work with me"
@@ -49,7 +66,19 @@ const Contact = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <ContactForm variants={itemVariants} />
+            <motion.div variants={itemVariants}>
+              <Card className="glass border-0 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-2xl">Quick enquiry</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <Suspense fallback={<EnquiryFallback />}>
+                    {inView ? <ContactForm /> : <EnquiryFallback />}
+                  </Suspense>
+                  <EnquiryEmail />
+                </CardContent>
+              </Card>
+            </motion.div>
             <ContactInfo variants={itemVariants} />
           </div>
         </motion.div>

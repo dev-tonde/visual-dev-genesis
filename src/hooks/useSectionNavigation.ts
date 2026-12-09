@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect } from 'react';
+import { useCallback, useEffect, useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const HOME_PATHNAME = '/';
+const useHashEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export const getSectionHref = (sectionId: string) => `/#${encodeURIComponent(sectionId)}`;
 
@@ -77,7 +78,7 @@ export const useSectionNavigation = () => {
 export const useSectionHashScroll = () => {
   const location = useLocation();
 
-  useLayoutEffect(() => {
+  useHashEffect(() => {
     if (location.pathname !== HOME_PATHNAME || location.hash === '') {
       return;
     }

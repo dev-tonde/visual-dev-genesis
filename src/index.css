@@ -397,3 +397,26 @@ html {
     display: none;
   }
 }
+
+@layer components {
+  .portfolio-hero {
+    @apply flex min-h-screen items-center justify-center;
+    background: radial-gradient(ellipse at center top, hsl(262 83% 68% / 0.12), transparent 62%);
+  }
+
+  .portfolio-hero-content {
+    @apply container mx-auto px-4 text-center;
+  }
+
+  .portfolio-hero-title {
+    @apply mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-5xl font-bold text-transparent sm:text-6xl md:text-8xl;
+  }
+
+  .portfolio-hero-role {
+    @apply mx-auto max-w-3xl text-xl text-muted-foreground md:text-2xl;
+  }
+
+  .portfolio-hero-action {
+    @apply inline-flex h-11 items-center justify-center rounded-md px-8 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md;
+  }
+}

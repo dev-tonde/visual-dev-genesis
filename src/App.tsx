@@ -1,8 +1,8 @@
-import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { SafeThemeProvider } from '@/components/SafeThemeProvider';
 import { HelmetProvider } from 'react-helmet-async';
 import { CommandPaletteProvider } from '@/components/CommandPalette';
@@ -17,10 +17,12 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Games = lazy(() => import('./pages/Games'));
 
+const useDestinationEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 const RouteDestination = ({ children }: { children: ReactNode }) => {
   const { pathname, hash } = useLocation();
 
-  useLayoutEffect(() => {
+  useDestinationEffect(() => {
     if (!hash) focusPageDestination();
   }, [pathname, hash]);
 
@@ -80,15 +82,13 @@ const App = () => (
     <HelmetProvider>
       <SafeThemeProvider>
         <TooltipProvider delayDuration={0} skipDelayDuration={0}>
-          <BrowserRouter>
-            <CommandPaletteProvider>
-              <Toaster />
-              <Sonner />
-              <MotionConfig reducedMotion="user">
-                <AppContent />
-              </MotionConfig>
-            </CommandPaletteProvider>
-          </BrowserRouter>
+          <CommandPaletteProvider>
+            <Toaster />
+            <Sonner />
+            <MotionConfig reducedMotion="user">
+              <AppContent />
+            </MotionConfig>
+          </CommandPaletteProvider>
         </TooltipProvider>
       </SafeThemeProvider>
     </HelmetProvider>

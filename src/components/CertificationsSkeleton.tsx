@@ -1,7 +1,7 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
 const CertificationsSkeleton = () => (
-  <div className="mx-auto max-w-6xl">
+  <div data-client-only className="mx-auto max-w-6xl">
     <p role="status" className="mb-4 text-center text-sm text-muted-foreground">
       Loading credentials…
     </p>
