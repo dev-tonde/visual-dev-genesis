@@ -1,4 +1,4 @@
-import { PROFILE } from '@/config/profile';
+import { PROFILE } from './profile';
 
 export type CaseStudyOutcomeType = 'proof' | 'metric_placeholder';
 

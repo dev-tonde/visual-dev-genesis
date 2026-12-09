@@ -25,7 +25,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { SECTION_LABELS } from '@/config/navigation';
-import { PROFILE, downloadCv } from '@/config/profile';
+import { PROFILE } from '@/config/profile';
 import { useSafeTheme } from '@/components/SafeThemeProvider';
 import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 
@@ -60,6 +60,17 @@ const CommandPaletteContext = createContext<CommandPaletteContextValue | undefin
 
 const openExternalUrl = (url: string) => {
   window.open(url, '_blank', 'noopener,noreferrer');
+};
+
+const downloadCv = () => {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.href = PROFILE.cvHref;
+  link.download = PROFILE.cvFileName;
+  link.click();
 };
 
 const getShortcutLabel = () =>

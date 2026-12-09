@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Hero from '@/components/Hero';
 import Skills from '@/components/Skills';
 import Journey from '@/components/Journey';
@@ -6,7 +6,6 @@ import Contact from '@/components/Contact';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEOHead from '@/components/SEOHead';
-import heroBg from '@/assets/programmer-hero-bg.jpg';
 import BackToTop from '@/components/BackToTop';
 import CertificationsSkeleton from '@/components/CertificationsSkeleton';
 import SectionHeading from '@/components/SectionHeading';
@@ -18,6 +17,9 @@ import { CertificationsLazy } from '@/components/Certifications.lazy';
 
 const Index = () => {
   useSectionHashScroll();
+  // Match the build-time credentials placeholder on the first client render.
+  const [clientReady, setClientReady] = useState(false);
+  useEffect(() => setClientReady(true), []);
 
   return (
     <>
@@ -29,16 +31,6 @@ const Index = () => {
       >
         Skip to main content
       </a>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
-        <img
-          src={heroBg}
-          alt=""
-          className="h-full w-full object-cover object-center"
-          loading="eager"
-        />
-        <div className="absolute inset-0 bg-background/90 supports-[backdrop-filter]:backdrop-blur-[3px]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/78 via-background/90 to-background/97" />
-      </div>
       <div className="min-h-screen bg-transparent text-foreground custom-scrollbar relative z-10">
         <Navigation />
         <main
@@ -59,9 +51,13 @@ const Index = () => {
               title={SECTION_LABELS.certifications}
               description="Professional certificates and formal education behind the work."
             />
-            <Suspense fallback={<CertificationsSkeleton />}>
-              <CertificationsLazy />
-            </Suspense>
+            {clientReady ? (
+              <Suspense fallback={<CertificationsSkeleton />}>
+                <CertificationsLazy />
+              </Suspense>
+            ) : (
+              <CertificationsSkeleton />
+            )}
           </section>
           <Contact />
         </main>

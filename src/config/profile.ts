@@ -16,14 +16,3 @@ export const PROFILE = {
 } as const;
 
 export const PROFILE_SAME_AS_URLS = [PROFILE.githubUrl, PROFILE.linkedinUrl] as const;
-
-export const downloadCv = () => {
-  if (typeof document === 'undefined') {
-    return;
-  }
-
-  const link = document.createElement('a');
-  link.href = PROFILE.cvHref;
-  link.download = PROFILE.cvFileName;
-  link.click();
-};

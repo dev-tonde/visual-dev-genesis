@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ContactForm from '@/components/ContactForm';
-import { PROFILE } from '@/config/profile';
 
 const FIXTURE_NUMBER = '12025550123';
 const open = vi.fn();
@@ -21,7 +20,7 @@ describe('Quick enquiry', () => {
   });
 
   it('reports both required fields and focuses the first invalid control', async () => {
-    render(<ContactForm variants={{}} />);
+    render(<ContactForm />);
     const name = screen.getByRole('textbox', { name: 'Your name' });
     const topic = screen.getByRole('combobox', { name: 'What would you like to discuss?' });
 
@@ -52,7 +51,7 @@ describe('Quick enquiry', () => {
   ])(
     'opens an encoded draft for %s without submitting or confirming delivery',
     async (label, message) => {
-      render(<ContactForm variants={{}} />);
+      render(<ContactForm />);
       fireEvent.change(screen.getByRole('textbox', { name: 'Your name' }), {
         target: { value: "  Éli'ane  van Wyk " },
       });
@@ -73,13 +72,15 @@ describe('Quick enquiry', () => {
     }
   );
 
-  it.each(['', '+27814321220'])('offers direct email for an unset or invalid number', (value) => {
-    vi.stubEnv('VITE_WHATSAPP_NUMBER', value);
-    render(<ContactForm variants={{}} />);
-    expect(screen.getByRole('link', { name: PROFILE.email })).toHaveAttribute(
-      'href',
-      PROFILE.emailHref
-    );
-    expect(screen.queryByRole('button', { name: 'Continue to WhatsApp' })).not.toBeInTheDocument();
-  });
+  it.each(['', '+27814321220'])(
+    'leaves the enquiry form unavailable for an empty or invalid number',
+    (value) => {
+      vi.stubEnv('VITE_WHATSAPP_NUMBER', value);
+      render(<ContactForm />);
+      expect(screen.getByText(/WhatsApp enquiries are currently unavailable/i)).toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Continue to WhatsApp' })
+      ).not.toBeInTheDocument();
+    }
+  );
 });

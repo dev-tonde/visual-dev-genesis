@@ -215,7 +215,7 @@ const Projects = () => {
             />
           )}
 
-          <p role="status" className="sr-only">
+          <p role="status" data-client-only className="sr-only">
             {loading
               ? 'Loading public repositories…'
               : status === 'error'
@@ -226,7 +226,11 @@ const Projects = () => {
           </p>
           <div aria-busy={loading}>
             {loading ? (
-              <div aria-hidden="true" className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div
+                aria-hidden="true"
+                data-client-only
+                className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+              >
                 {Array.from({ length: 3 }, (_, index) => (
                   <ProjectSkeleton key={index} />
                 ))}
