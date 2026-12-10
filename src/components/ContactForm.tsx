@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -10,13 +11,32 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { ENQUIRY_TOPICS, getWhatsAppDraftUrl, isWhatsAppNumber } from '@/config/enquiry';
+import {
+  ENQUIRY_TOPICS,
+  getWhatsAppDraftUrl,
+  isWhatsAppNumber,
+  type EnquiryTopic,
+} from '@/config/enquiry';
 import { PROFILE } from '@/config/profile';
 
-const ContactForm = () => {
+const ContactForm = ({
+  initialTopic = '',
+  visitKey,
+}: {
+  initialTopic?: EnquiryTopic | '';
+  visitKey?: string;
+}) => {
   const number = (import.meta.env.VITE_WHATSAPP_NUMBER ?? PROFILE.whatsappNumber).trim();
   const whatsappAvailable = isWhatsAppNumber(number);
-  const form = useForm({ defaultValues: { name: '', topic: '' } });
+  const form = useForm<{ name: string; topic: string }>({
+    defaultValues: { name: '', topic: initialTopic },
+  });
+
+  const { resetField } = form;
+
+  useEffect(() => {
+    resetField('topic', { defaultValue: initialTopic });
+  }, [initialTopic, resetField, visitKey]);
 
   const onSubmit = ({ name, topic }: { name: string; topic: string }) => {
     const url = getWhatsAppDraftUrl(number, name, topic);

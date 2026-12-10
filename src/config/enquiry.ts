@@ -35,3 +35,13 @@ export const getWhatsAppDraftUrl = (number: string, name: string, topic: string)
   const message = `Hi Tonderai, I’m ${firstName}. ${enquiry.message}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };
+
+export type EnquiryTopic = (typeof ENQUIRY_TOPICS)[number]['value'];
+
+export const getEnquiryHref = (topic: EnquiryTopic) =>
+  `/?${new URLSearchParams({ topic })}#contact`;
+
+export const getEnquiryTopic = (search: string, hash: string): EnquiryTopic | '' => {
+  const topic = hash === '#contact' ? new URLSearchParams(search).get('topic') : null;
+  return ENQUIRY_TOPICS.find((option) => option.value === topic)?.value ?? '';
+};

@@ -36,6 +36,16 @@ describe('Quick enquiry', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('opens with an editable topic and clears the preselection on a normal visit', () => {
+    const { rerender } = render(<ContactForm initialTopic="development" />);
+    const topic = screen.getByRole('combobox');
+    expect(topic).toHaveValue('development');
+    fireEvent.change(topic, { target: { value: 'job' } });
+    expect(topic).toHaveValue('job');
+    rerender(<ContactForm />);
+    expect(topic).toHaveValue('');
+  });
+
   it.each([
     ['A job opportunity', 'I’d like to discuss a job opportunity with you.'],
     ['A front-end development project', 'I’d like to talk about a front-end project.'],
