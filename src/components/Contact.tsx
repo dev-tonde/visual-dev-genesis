@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { lazy, Suspense } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getEnquiryTopic } from '@/config/enquiry';
 import { useInView } from 'react-intersection-observer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import EnquiryEmail from '@/components/EnquiryEmail';
@@ -15,6 +17,8 @@ const EnquiryFallback = () => (
 );
 
 const Contact = () => {
+  const { search, hash, key } = useLocation();
+  const initialTopic = getEnquiryTopic(search, hash);
   const { ref, inView } = useInView({
     rootMargin: '480px 0px',
     triggerOnce: true,
@@ -74,7 +78,10 @@ const Contact = () => {
                 <CardContent className="space-y-6">
                   {inView ? (
                     <Suspense fallback={<EnquiryFallback />}>
-                      <ContactForm />
+                      <ContactForm
+                        initialTopic={initialTopic}
+                        visitKey={hash === '#contact' ? key : undefined}
+                      />
                     </Suspense>
                   ) : (
                     <EnquiryFallback />

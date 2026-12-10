@@ -1,113 +1,63 @@
-import { motion } from 'framer-motion';
-import { Code, Palette, Zap, Users } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import SkillsVisualization from '@/components/SkillsVisualization';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import SectionHeading from '@/components/SectionHeading';
+import {
+  ACCESSIBILITY_EVIDENCE,
+  CHECKOUT_EXPIRY_SOURCE,
+  FIRST_LOAD_EVIDENCE,
+} from '@/config/projectCaseStudies';
 
-const Skills = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.2,
-        staggerChildren: 0.1,
-      },
-    },
-  };
+const capabilities = [
+  {
+    title: 'React and TypeScript',
+    example:
+      'Hosted Payment Page uses a typed quote to decide when to show payment instructions and when to exit the payment view.',
+    label: 'Inspect the payment component',
+    href: CHECKOUT_EXPIRY_SOURCE,
+  },
+  {
+    title: 'Accessibility',
+    example:
+      'Portfolio section links move keyboard focus to the destination heading. Dialogs restore focus when dismissed.',
+    label: 'Review keyboard and accessibility checks',
+    href: ACCESSIBILITY_EVIDENCE,
+  },
+  {
+    title: 'Performance',
+    example:
+      'The portfolio renders its homepage at build time and hydrates the existing hero. The comparison includes three cold mobile runs per revision.',
+    label: 'Review the Lighthouse measurements',
+    href: FIRST_LOAD_EVIDENCE,
+  },
+];
 
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-      },
-    },
-  };
-
-  const highlights = [
-    {
-      icon: Code,
-      title: 'Clean Code',
-      description: 'Writing maintainable, scalable code with best practices',
-    },
-    {
-      icon: Palette,
-      title: 'UI/UX Design',
-      description: 'Creating beautiful, intuitive user interfaces',
-    },
-    {
-      icon: Zap,
-      title: 'Performance',
-      description: 'Optimizing for speed and exceptional user experience',
-    },
-    {
-      icon: Users,
-      title: 'Collaboration',
-      description: 'Working effectively in team environments',
-    },
-  ];
-
-  return (
-    <section id="about" className="section-shell section-anchor px-4">
-      <div className="container mx-auto">
-        <motion.div
-          variants={containerVariants}
-          initial={false}
-          animate="visible"
-          className="max-w-4xl mx-auto"
-        >
-          <motion.div variants={itemVariants} className="mb-16">
-            <SectionHeading
-              label="Core Capabilities"
-              title="Skills & Expertise"
-              description="I specialize in modern web technologies and have a keen eye for design and user experience. Here is what I bring to the table."
-            />
-          </motion.div>
-
-          <motion.div variants={itemVariants}>
-            <h3 className="text-2xl font-semibold mb-6 text-primary">What I Do</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {highlights.map((highlight) => (
-                <motion.div
-                  key={highlight.title}
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.01 }}
-                  className="transition-transform"
-                >
-                  <Card className="glass border-0 shadow-sm hover:shadow-md transition-shadow">
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-3">
-                        <div className="p-2 rounded-lg bg-primary/10">
-                          <highlight.icon className="w-5 h-5 icon-primary" />
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-1">{highlight.title}</h4>
-                          <p className="text-sm text-muted-foreground">{highlight.description}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="text-center p-8 glass rounded-2xl">
-            <p className="text-lg leading-relaxed">
-              "I believe in the power of technology to transform ideas into reality. Every project
-              is an opportunity to push boundaries and create something amazing."
-            </p>
-          </motion.div>
-
-          {/* Interactive Skills Visualization */}
-          <SkillsVisualization />
-        </motion.div>
+const Skills = () => (
+  <section id="about" className="section-shell section-anchor px-4">
+    <div className="mx-auto max-w-6xl">
+      <SectionHeading
+        className="mb-12"
+        title="Skills & Expertise"
+        description="Examples from public projects, with source code and verification you can inspect."
+      />
+      <div className="grid gap-4 md:grid-cols-3">
+        {capabilities.map(({ title, example, label, href }) => (
+          <Card key={title} className="glass-vibrant flex flex-col border-0">
+            <CardHeader>
+              <CardTitle className="text-xl">{title}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col gap-4">
+              <p className="text-sm leading-relaxed text-muted-foreground">{example}</p>
+              <a
+                href={href}
+                className="mt-auto w-fit rounded-sm font-medium text-primary underline underline-offset-4"
+              >
+                {label}
+              </a>
+            </CardContent>
+          </Card>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Skills;

@@ -1,6 +1,7 @@
 import { createElement, forwardRef, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Projects from '@/components/Projects';
 import type { GitHubRepo, GitHubRepoFetchError } from '@/lib/github';
 
@@ -106,7 +107,11 @@ describe('Projects', () => {
       error: buildError('GitHub API error: 503 Service Unavailable'),
     });
 
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     expect(screen.getByRole('heading', { name: /selected case studies/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /visual dev genesis/i })).toBeInTheDocument();
@@ -114,7 +119,7 @@ describe('Projects', () => {
     expect(screen.queryByText(/Add verified metric/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/add recruiter reply rate/i)).not.toBeInTheDocument();
     // Verified proof outcomes still render.
-    expect(screen.getByText(/present the portfolio as a maintained product/i)).toBeInTheDocument();
+    expect(screen.getByText(/median LCP at 2.14 s/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /live repository feed/i })).toBeInTheDocument();
   });
 
@@ -124,7 +129,11 @@ describe('Projects', () => {
       loading: true,
     });
 
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     expect(
       screen.getByText(
@@ -142,7 +151,11 @@ describe('Projects', () => {
       error: buildError('GitHub API error: 503 Service Unavailable'),
     });
 
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     expect(
       screen.getByRole('heading', { name: /GitHub projects are temporarily unavailable/i })
@@ -164,7 +177,11 @@ describe('Projects', () => {
       ],
     });
 
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     expect(
       screen.getByText(/No public description provided in the repository/i)
@@ -183,7 +200,11 @@ describe('Projects', () => {
       repos: [buildRepo()],
     });
 
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     fireEvent.change(screen.getByPlaceholderText(/search projects/i), {
       target: { value: 'rust' },

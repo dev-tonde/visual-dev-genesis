@@ -61,7 +61,7 @@ export const useSectionNavigation = () => {
       const nextHash = `#${encodeURIComponent(sectionId)}`;
       const isHomeRoute = location.pathname === HOME_PATHNAME;
 
-      if (isHomeRoute && location.hash === nextHash) {
+      if (isHomeRoute && location.hash === nextHash && !location.search) {
         scrollSectionIntoView(sectionId);
         return;
       }
@@ -71,7 +71,7 @@ export const useSectionNavigation = () => {
         hash: nextHash,
       });
     },
-    [location.hash, location.pathname, navigate]
+    [location.hash, location.pathname, location.search, navigate]
   );
 };
 
